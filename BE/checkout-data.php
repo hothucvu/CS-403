@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/bao-helpers.php';
+require_once __DIR__ . '/notifications-lib.php';
 $userId=bao_require_login();
 $checkoutError='';$checkoutItems=[];$checkoutTotal=0.0;$checkoutAddress='';
 try {
@@ -15,9 +16,10 @@ try {
             $conn->begin_transaction();
             try {
                 // Lock các mặt hàng khi checkout: 1 món đồ cũ chỉ bán một lần.
-                $s=$conn->prepare("SELECT DISTINCT p.id,p.title,p.price,p.user_id,p.status,p.moderation_status,p.transaction_type
-                      FROM carts c JOIN products p ON p.id=c.product_id
-                      WHERE c.user_id=? ORDER BY p.id FOR UPDATE");
+                $s=$conn->prepare("SELECT p.id,p.title,p.price,p.user_id,p.status,p.moderation_status,p.transaction_type
+                      FROM products p WHERE p.id IN
+                      (SELECT c.product_id FROM carts c WHERE c.user_id=?)
+                      ORDER BY p.id FOR UPDATE");
                 $s->bind_param('i',$userId);$s->execute();$items=$s->get_result()->fetch_all(MYSQLI_ASSOC);$s->close();
                 if (!$items) throw new RuntimeException('Giỏ hàng đang trống.');
                 $sum=0.0;
@@ -32,15 +34,29 @@ try {
                 $s=$conn->prepare("INSERT INTO orders(buyer_id,total_amount,shipping_address,payment_method,payment_status,order_status)
                   VALUES(?,?,?,'COD','pending','pending')");
                 $s->bind_param('ids',$userId,$sum,$checkoutAddress);$s->execute();$orderId=$conn->insert_id;$s->close();
+                $sellerProductCount=[];
                 $detail=$conn->prepare('INSERT INTO order_items(order_id,product_id,price) VALUES(?,?,?)');
                 $mark=$conn->prepare("UPDATE products SET status='sold' WHERE id=? AND status='active'");
                 foreach($items as $item) {
                     $productId=(int)$item['id'];$price=(float)$item['price'];
+                    $sellerId=(int)$item['user_id'];
+                    $sellerProductCount[$sellerId]=($sellerProductCount[$sellerId]??0)+1;
                     $detail->bind_param('iid',$orderId,$productId,$price);$detail->execute();
                     $mark->bind_param('i',$productId);$mark->execute();
                     if ($mark->affected_rows !== 1) throw new RuntimeException('Sản phẩm vừa thay đổi. Hãy thử lại.');
                 }
                 $detail->close();$mark->close();
+                // Một thông báo cho mỗi người bán có sản phẩm trong đơn.
+                foreach($sellerProductCount as $sellerId=>$quantity) {
+                    reuse_notify($conn,(int)$sellerId,$userId,'order_new',
+                        'Có đơn mua mới #'.$orderId,
+                        'Có người vừa mua '.$quantity.' sản phẩm của bạn. Mở Đơn bán để theo dõi.',
+                        'layout.php?page=seller-orders');
+                }
+                reuse_notify($conn,$userId,$userId,'order_created',
+                    'Đặt hàng thành công #'.$orderId,
+                    'Đơn mua của bạn đang chờ xác nhận COD.',
+                    'layout.php?page=order-detail&id='.$orderId);
                 $s=$conn->prepare('DELETE FROM carts WHERE user_id=?');$s->bind_param('i',$userId);$s->execute();$s->close();
                 $conn->commit();
                 bao_flash('success','Đặt hàng thành công. Đơn #'.$orderId.' đang chờ xác nhận COD.');

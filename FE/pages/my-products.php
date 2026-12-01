@@ -9,7 +9,7 @@
     <div class="mp-listings">
     <?php foreach ($myListings as $item): ?>
       <article class="mp-listing">
-        <img src="<?php echo e($item['image_url'] ?: './assets/image/ban-phim-co.png'); ?>" alt="<?php echo e($item['title']); ?>">
+        <img src="<?php echo e(reuse_image_src((string)$item['image_url'])); ?>" alt="<?php echo e($item['title']); ?>">
         <div class="mp-listing-info"><h2><?php echo e($item['title']); ?></h2><strong><?php echo number_format((float)$item['price'], 0, ',', '.'); ?> đ</strong><p class="mp-hint">Trạng thái: <?php echo e(['active'=>'Đang hiển thị','hidden'=>'Đã ẩn','sold'=>'Đã bán','bartered'=>'Đã trao đổi'][$item['status']] ?? $item['status']); ?> · Duyệt: <?php echo e($item['moderation_status']); ?></p></div>
         <div class="mp-actions"><a class="mp-secondary" href="layout.php?page=create-product&amp;id=<?php echo (int)$item['id']; ?>">Sửa tin</a>
           <?php if (in_array($item['status'], ['active', 'hidden'], true)): ?>

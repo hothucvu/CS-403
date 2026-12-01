@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/bao-helpers.php';
+require_once __DIR__ . '/notifications-lib.php';
 bao_require_admin($conn);
 $adminOrders=[];$adminOrderError='';
 try {
@@ -28,6 +29,30 @@ try {
         if ($order['order_status']==='cancelled') throw new RuntimeException('Đơn đã hủy không thể ghi nhận thanh toán.');
         if ($order['payment_status']==='paid') throw new RuntimeException('Đơn đã được ghi nhận thanh toán.');
         $s=$conn->prepare("UPDATE orders SET payment_status='paid' WHERE id=? AND payment_status='pending'");$s->bind_param('i',$id);$s->execute();$s->close();
+     }
+     if($action==='status') {
+       $labels=['pending'=>'Chờ xử lý','shipping'=>'Đang giao hàng','completed'=>'Đã hoàn tất','cancelled'=>'Đã hủy'];
+       reuse_notify($conn,(int)$order['buyer_id'],bao_user_id(),'order_status',
+         'Đơn #'.$id.' cập nhật trạng thái',
+         'Trạng thái mới: '.($labels[$to]??$to).'.',
+         'layout.php?page=order-detail&id='.$id);
+       if($to==='cancelled') {
+         $owners=$conn->prepare('SELECT DISTINCT p.user_id FROM order_items oi
+             JOIN products p ON p.id=oi.product_id WHERE oi.order_id=?');
+         $owners->bind_param('i',$id);$owners->execute();
+         $ownerIds=$owners->get_result()->fetch_all(MYSQLI_ASSOC);$owners->close();
+         foreach($ownerIds as $owner) {
+           reuse_notify($conn,(int)$owner['user_id'],bao_user_id(),'order_cancelled',
+             'Đơn mua #'.$id.' đã hủy',
+             'Đơn mua sản phẩm của bạn đã bị hủy. Kiểm tra Đơn bán.',
+             'layout.php?page=seller-orders');
+         }
+       }
+     } else {
+       reuse_notify($conn,(int)$order['buyer_id'],bao_user_id(),'order_paid',
+         'Đã ghi nhận thanh toán đơn #'.$id,
+         'Admin đã xác nhận thanh toán COD (demo).',
+         'layout.php?page=order-detail&id='.$id);
      }
      $conn->commit();bao_flash('success','Đã cập nhật đơn #'.$id.'.');bao_redirect('admin-orders');
    } catch(Throwable $e){$conn->rollback();throw $e;}

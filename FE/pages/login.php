@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../BE/login-data.php';
 <link rel="stylesheet" href="./assets/css/auth.css">
 
 <div class="auth-container">
-    <h2>Đăng nhập SmartTrade</h2>
+    <h2>Đăng nhập ReUse</h2>
 
     <?php if ($statusMessage !== ''): ?>
         <p class="<?php echo $isError ? 'error' : 'success'; ?>">
@@ -14,35 +14,35 @@ require_once __DIR__ . '/../../BE/login-data.php';
         </p>
     <?php endif; ?>
 
-    <?php if ($loginSuccess): ?>
-        <p>Đăng nhập thành công!</p>
-        <a href="layout.php?page=home">Về trang chủ</a>
-    <?php else: ?>
-
-        <form method="POST" action="layout.php?page=login">
+    <form method="POST" action="layout.php?page=login">
 
             <input type="hidden"
                    name="csrf_token"
                    value="<?php echo htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 
-            <label>Email</label>
-            <input type="email"
-                   name="email" 
+            <label for="login_email">Email</label>
+            <input id="login_email"
+                   type="email"
+                   name="email"
+                   autocomplete="username"
+                   maxlength="100"
+                   value="<?php echo e($_POST['email'] ?? ''); ?>"
                    placeholder="Nhập email"
                    required>
 
-            <label>Mật khẩu</label>
-            <input type="password"
+            <label for="login_password">Mật khẩu</label>
+            <input id="login_password"
+                   type="password"
                    name="password"
+                   autocomplete="current-password"
                    placeholder="Nhập mật khẩu"
                    required>
+            <div class="auth-actions"><a href="layout.php?page=forgot-password">Quên mật khẩu?</a></div>
 
             <button type="submit">Đăng nhập</button>
-        </form>
+    </form>
 
-        <p>Chưa có tài khoản?
-            <a href="layout.php?page=register">Đăng ký ngay</a>
-        </p>
-
-    <?php endif; ?>
+    <p>Chưa có tài khoản?
+        <a href="layout.php?page=register">Đăng ký ngay</a>
+    </p>
 </div>

@@ -10,3 +10,25 @@
 .barter-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.barter-request{border-top:1px solid #e5eaf1;padding:14px 0}.barter-request p{font-size:14px;line-height:1.6;margin:2px 0 10px}.barter-status{display:inline-block;font-size:12px;padding:5px 10px;border-radius:12px;background:#f0f4fa;color:#31425a}
 .barter-actions{display:flex;gap:10px;margin-top:14px}.barter-actions form{margin:0}
 @media(max-width:760px){.barter-cols{grid-template-columns:1fr}.barter-head{align-items:start;flex-direction:column}.barter-head h1{font-size:27px}}
+
+/* Bảng quản lý trao đổi kiểu danh sách đơn hàng */
+.barter-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.barter-table{width:100%;border-collapse:collapse;min-width:940px;text-align:left;font-size:14px}
+.barter-table th{background:#f4f7fb;color:#42536a;padding:14px 12px;font-size:13px;font-weight:700}
+.barter-table td{padding:15px 12px;border-bottom:1px solid #e8edf3;vertical-align:middle}
+.barter-table tbody tr:hover{background:#fafcfe}
+.barter-table td>small,.barter-table td small{display:block;margin-top:7px;font-size:12px;color:#65768d}
+.barter-product-cell{display:flex;align-items:center;gap:10px;min-width:175px}
+.barter-product-cell img{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#f6f8fa;flex-shrink:0}
+.barter-product-cell strong{display:block;font-size:13px;line-height:1.4}
+.barter-product-cell a,.barter-text-link{display:block;margin-top:6px;color:#2563eb;font-size:12px;text-decoration:none}
+.barter-row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:170px}
+.barter-row-actions form{margin:0}
+.barter-row-actions .barter-btn{padding:8px 10px;font-size:12px}
+.barter-link-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.barter-btn-outline{background:#eff6ff;color:#1d4ed8}
+.barter-btn-outline:hover{background:#dbeafe}
+.barter-status.status-pending{background:#fff7ed;color:#9a3412}
+.barter-status.status-accepted{background:#eff6ff;color:#1d4ed8}
+.barter-status.status-rejected{background:#fef2f2;color:#b91c1c}
+.barter-status.status-completed{background:#ecfdf5;color:#047857}

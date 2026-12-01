@@ -10,6 +10,9 @@
 
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/layout.css">
+    <link rel="stylesheet" href="./assets/css/notifications.css">
+    <link rel="stylesheet" href="./assets/css/ai-chat.css">
+    <link rel="stylesheet" href="./assets/css/password-toggle.css">
 </head>
 <body>
 
@@ -62,10 +65,24 @@
                     🛒 Giỏ hàng
                 </a>
 
-                <a href="layout.php?page=barter"
-                   class="nav-link">
-                    Trao đổi
+                <a href="layout.php?page=barter" class="nav-link">Trao đổi</a>
+
+                <?php
+                $unreadNotifications = 0;
+                try {
+                    require_once __DIR__ . '/../BE/db.php';
+                    require_once __DIR__ . '/../BE/notifications-lib.php';
+                    $unreadNotifications = reuse_unread_count($conn, (int)$_SESSION['user_id']);
+                } catch (Throwable $e) {
+                    // Nếu chưa chạy migration 002, không làm hỏng các trang cũ.
+                    error_log('Notification badge: ' . $e->getMessage());
+                }
+                ?>
+                <a href="layout.php?page=notifications" class="nav-link reuse-notice-link" aria-label="Thông báo">
+                    🔔 Thông báo <span id="reuse-unread-count" class="reuse-unread-count"
+                    <?= $unreadNotifications > 0 ? '' : 'hidden' ?>><?= (int)$unreadNotifications ?></span>
                 </a>
+                <a href="layout.php?page=seller-orders" class="nav-link">Đơn bán</a>
 
                 <a href="layout.php?page=create-product"
                    class="nav-link">
@@ -122,6 +139,24 @@
         </nav>
     </div>
 </header>
-
+<?php if(isset($_SESSION['user_id'])): ?>
+<script>
+(() => {
+ const badge = document.getElementById('reuse-unread-count');
+ if (!badge) return;
+ async function refreshNoticeCount() {
+  try {
+   const response = await fetch('../BE/api/notification-count.php', {credentials:'same-origin',cache:'no-store'});
+   if(!response.ok) return;
+   const payload = await response.json();
+   const count = Number(payload.unread) || 0;
+   badge.textContent = count > 99 ? '99+' : String(count);
+   badge.hidden = count <= 0;
+  } catch (_) { /* Giữ giao diện khi mạng tạm ngắt. */ }
+ }
+ setInterval(() => {if(document.visibilityState === 'visible') refreshNoticeCount();}, 20000);
+})();
+</script>
+<?php endif; ?>
 <main class="main-content">
     <div class="content-container">

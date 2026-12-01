@@ -18,7 +18,7 @@
   <?php if ($productList): ?>
   <div class="product-grid">
     <?php foreach ($productList as $product): ?>
-      <?php $image = $product['image_url'] ?: './assets/image/ban-phim-co.png'; $isOwner = (int)($_SESSION['user_id'] ?? 0) === (int)$product['user_id']; $buyable = in_array($product['transaction_type'], ['sell','both'], true); ?>
+      <?php $image = reuse_image_src((string)($product['image_url'] ?? '')); $isOwner = (int)($_SESSION['user_id'] ?? 0) === (int)$product['user_id']; $buyable = in_array($product['transaction_type'], ['sell','both'], true); ?>
       <article class="product-card">
         <a class="product-image-link" href="layout.php?page=product-detail&amp;id=<?php echo (int)$product['id']; ?>"><img src="<?php echo e($image); ?>" alt="<?php echo e($product['title']); ?>" class="product-image" loading="lazy"></a>
         <div class="product-body">

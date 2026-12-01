@@ -26,14 +26,14 @@
 
         <div class="footer-column">
             <h3>Hỗ trợ</h3>
-            <a href="#">Hướng dẫn mua hàng</a>
-            <a href="#">Hướng dẫn bán hàng</a>
-            <a href="#">Chính sách bảo mật</a>
+            <a href="layout.php?page=help#buy">Hướng dẫn mua hàng</a>
+            <a href="layout.php?page=help#sell">Hướng dẫn bán hàng</a>
+            <a href="layout.php?page=help#privacy">Quyền riêng tư</a>
         </div>
 
         <div class="footer-column">
             <h3>Liên hệ</h3>
-            <p>Email: support@reuse.vn</p>
+            <p>Hỗ trợ: <a href="layout.php?page=help">Xem hướng dẫn sử dụng</a></p>
             <p>Website: ReUse</p>
         </div>
 
@@ -45,7 +45,10 @@
     </div>
 </footer>
 
+<?php require_once __DIR__ . '/includes/ai-chat-widget.php'; ?>
 <script src="./assets/js/main.js"></script>
+<script src="./assets/js/ai-chat.js" defer></script>
+<script src="./assets/js/password-toggle.js" defer></script>
 
 </body>
 </html>

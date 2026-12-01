@@ -15,6 +15,14 @@ if (!$requestId || $requestId<1) {
       if ((float)$request['compensation_amount']!==0.0) {
           throw new RuntimeException('Bản demo chỉ hoàn tất trao đổi không bù tiền/điểm.');
       }
+      // Không gửi thông báo lặp vô hạn khi cùng một người xác nhận nhiều lần.
+      $existing=$conn->prepare('SELECT sender_confirmed,receiver_confirmed FROM barter_confirmations WHERE barter_request_id=? FOR UPDATE');
+      $existing->bind_param('i',$requestId);$existing->execute();
+      $existingRow=$existing->get_result()->fetch_assoc();$existing->close();
+      $myConfirmField=$userId===(int)$request['sender_id']?'sender_confirmed':'receiver_confirmed';
+      if ($existingRow && (int)$existingRow[$myConfirmField]===1) {
+          throw new RuntimeException('Bạn đã xác nhận bàn giao. Hãy chờ người còn lại xác nhận.');
+      }
       $s=$conn->prepare('INSERT IGNORE INTO barter_confirmations(barter_request_id) VALUES(?)');
       $s->bind_param('i',$requestId);$s->execute();$s->close();
       $field=$userId===(int)$request['sender_id']?'sender_confirmed':'receiver_confirmed';
@@ -54,6 +62,20 @@ if (!$requestId || $requestId<1) {
             WHERE id<>? AND status IN ('pending','accepted')
             AND (offered_product_id IN (?,?) OR requested_product_id IN (?,?))");
         $s->bind_param('iiiii',$requestId,$offerId,$wantId,$offerId,$wantId);$s->execute();$s->close();
+      }
+      if ($done) {
+        foreach([(int)$request['sender_id'],(int)$request['receiver_id']] as $recipientId) {
+          reuse_notify($conn,$recipientId,$userId,'barter_completed',
+            'Trao đổi #'.$requestId.' đã hoàn tất',
+            'Hai bên đã xác nhận bàn giao. Trạng thái sản phẩm và quyền sở hữu đã được cập nhật.',
+            'layout.php?page=barter-detail&id='.$requestId);
+        }
+      } else {
+        $otherId=$userId===(int)$request['sender_id']?(int)$request['receiver_id']:(int)$request['sender_id'];
+        reuse_notify($conn,$otherId,$userId,'barter_confirmed',
+          'Đối tác đã xác nhận bàn giao #'.$requestId,
+          'Hãy kiểm tra và xác nhận bàn giao để hoàn tất trao đổi.',
+          'layout.php?page=barter-detail&id='.$requestId);
       }
       $conn->commit();
       $_SESSION['barter_notice']=$done?'Hai bên đã xác nhận. Trao đổi hoàn tất và quyền sở hữu đã cập nhật.':'Đã xác nhận bàn giao. Chờ người còn lại xác nhận.';

@@ -1,0 +1,36 @@
+/* ReUse AI floating assistant — component isolated from site styles. */
+.reuse-ai-root { font-family: Inter, system-ui, Arial, sans-serif; position: fixed; inset: auto 20px 20px auto; z-index: 9999; pointer-events: none; }
+.reuse-ai-root * { box-sizing: border-box; }
+.reuse-ai-root button, .reuse-ai-root textarea { font: inherit; }
+.reuse-ai-root button { cursor: pointer; }
+.reuse-ai-root > * { pointer-events: auto; }
+.reuse-ai-fab { display:flex; align-items:center; gap: 9px; background: linear-gradient(120deg, #126c45, #13975e); color:#fff; border:1px solid #fff5; border-radius: 999px; padding:13px 18px; font-weight:750 !important; font-size:14px !important; box-shadow:0 13px 34px #084a3233; transition:transform .18s, box-shadow .18s; }
+.reuse-ai-fab[hidden] { display:none !important; }
+.reuse-ai-fab:hover { transform: translateY(-3px); box-shadow: 0 18px 42px #084a3250; }
+.reuse-ai-fab > span:first-child { display:grid; place-items:center; background:#ffffff35; height:28px; width:28px; border-radius:50%; font-size:18px; }
+.reuse-ai-panel { width: min(390px, calc(100vw - 24px)); height: min(570px, calc(100dvh - 110px)); margin-bottom:12px; display:flex; flex-direction:column; background:#fff; border:1px solid #d8e7dd; border-radius:20px; overflow:hidden; box-shadow:0 22px 74px #112b2440; }
+.reuse-ai-panel[hidden] { display:none; }
+.reuse-ai-head { display:flex; align-items:center; min-height:78px; gap:11px; padding:13px 15px; color:#fff; background:linear-gradient(110deg, #0d5636, #14875a); }
+.reuse-ai-avatar { flex:none; display:grid; place-items:center; width:43px; height:43px; border-radius:14px; background:#ffffff2e; font-size:25px; }
+.reuse-ai-head-text { display:flex; flex:1; min-width:0; flex-direction:column; gap:2px; }
+.reuse-ai-head-text strong { font-size:16px; letter-spacing:.1px; }
+.reuse-ai-head-text span { font-size:11px; color:#e1fae9; line-height:1.35; }
+.reuse-ai-icon-btn { display:grid; place-items:center; padding:0; flex:none; width:30px; height:30px; background:#ffffff1c; border:0; border-radius:9px; color:#fff; font-size:22px; }
+.reuse-ai-icon-btn:hover { background:#ffffff36; }
+.reuse-ai-messages { min-height: 0; flex:1; overflow-y:auto; display:flex; flex-direction:column; align-items:flex-start; gap:11px; padding:18px 15px; background:linear-gradient(#f6faf7, #ffffff); }
+.reuse-ai-message { max-width:91%; font-size:13px; line-height:1.6; padding:10px 12px; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:15px 15px 15px 4px; color:#263a30; background:#fff; box-shadow:0 1px 5px #0d462b11; border:1px solid #e3efe6; }
+.reuse-ai-message--user { align-self:flex-end; background:#137e4d; border-color:#137e4d; color:#fff; border-radius:15px 15px 4px 15px; }
+.reuse-ai-message--error { color:#8e1c28; background:#fff1f1; border-color:#ffd0d0; }
+.reuse-ai-message--typing { color:#50735d; font-style:italic; }
+.reuse-ai-suggestions { display:flex; flex-wrap:wrap; gap:6px; padding:9px 13px; border-top:1px solid #edf2ee; }
+.reuse-ai-suggestions button { background:#eef9f2; color:#0f764a; border:1px solid #d1ebdb; border-radius:999px; padding:6px 10px; font-size:11px; font-weight:650; }
+.reuse-ai-suggestions button:hover { background:#d9f4e4; }
+.reuse-ai-form { display:flex; align-items:flex-end; gap:8px; padding:10px 12px 5px; border-top:1px solid #edf1ed; }
+.reuse-ai-form textarea { resize:none; flex:1; min-width:0; max-height:100px; border:1px solid #d4e3da; border-radius:13px; padding:11px 12px; background:#f8fbf9; outline:0; color:#253e31; font-size:13px; line-height:1.5; }
+.reuse-ai-form textarea:focus { border-color:#17945d; box-shadow:0 0 0 3px #16a1671c; }
+.reuse-ai-form button { flex:none; width:40px; height:40px; background:#158c58; border:0; color:#fff; border-radius:12px; font-weight:800; }
+.reuse-ai-form button:disabled { opacity:.55; cursor:wait; }
+.reuse-ai-privacy { color:#84958a; font-size:10px; line-height:1.35; text-align:center; margin:0; padding:3px 11px 10px; }
+.reuse-ai-sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+@media (max-width: 520px) { .reuse-ai-root { right:10px; bottom:10px; } .reuse-ai-panel { height:min(570px, calc(100dvh - 85px)); } .reuse-ai-fab { margin-left:auto; padding:11px 13px; } }
+@media (prefers-reduced-motion: reduce) { .reuse-ai-fab { transition:none; } }

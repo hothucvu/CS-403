@@ -19,7 +19,7 @@ $typeLabels = ['sell' => 'Chỉ bán', 'barter' => 'Chỉ trao đổi', 'both' =
 <section class="detail-empty"><h1>Không tìm thấy sản phẩm</h1><p>Sản phẩm không tồn tại hoặc chưa được duyệt.</p><a href="layout.php?page=home">Xem sản phẩm khác</a></section>
 <?php else: ?>
 <section class="detail-wrap">
-  <div class="detail-media"><img src="<?php echo e($product['image_url'] ?: './assets/image/ban-phim-co.png'); ?>" alt="<?php echo e($product['title']); ?>"></div>
+  <div class="detail-media"><img src="<?php echo e(reuse_image_src((string)$product['image_url'])); ?>" alt="<?php echo e($product['title']); ?>"></div>
   <div class="detail-info"><span class="detail-category"><?php echo e($product['category_name']); ?></span><h1><?php echo e($product['title']); ?></h1><p class="detail-price"><?php echo number_format((float)$product['price'], 0, ',', '.'); ?> đ</p>
     <dl class="detail-meta"><div><dt>Độ mới</dt><dd><?php echo (int)$product['condition_percent']; ?>%</dd></div><div><dt>Hình thức</dt><dd><?php echo e($typeLabels[$product['transaction_type']] ?? $product['transaction_type']); ?></dd></div><div><dt>Người bán</dt><dd><?php echo e($product['seller_name']); ?> · <?php echo (int)$product['reputation_score']; ?> điểm uy tín</dd></div><div><dt>Ngày đăng</dt><dd><?php echo e(date('d/m/Y', strtotime($product['created_at']))); ?></dd></div></dl>
     <div class="detail-actions">
