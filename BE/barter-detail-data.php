@@ -30,7 +30,7 @@ if (!$requestId) {
             if ($_SERVER['REQUEST_METHOD']==='POST') {
                 if (!bao_csrf_ok()) throw new RuntimeException('Phiên thao tác không hợp lệ.');
                 if ((string)($_POST['chat_action']??'') !== 'send') throw new RuntimeException('Thao tác không hợp lệ.');
-                if (!in_array($barterDetail['status'],['pending','accepted'],true)) {
+                if (!in_array($barterDetail['status'],['accepted','review'],true)) {
                     throw new RuntimeException('Cuộc trao đổi đã kết thúc, không thể gửi tin nhắn mới.');
                 }
                 $body=trim((string)($_POST['message']??''));
@@ -45,8 +45,8 @@ if (!$requestId) {
                         (sender_id=? OR receiver_id=?) FOR UPDATE');
                     $check->bind_param('iii',$requestId,$userId,$userId);$check->execute();
                     $newStatus=$check->get_result()->fetch_column();$check->close();
-                    if (!in_array($newStatus,['pending','accepted'],true)) {
-                        throw new RuntimeException('Yêu cầu không còn cho phép trò chuyện.');
+                    if (!in_array($newStatus,['accepted','review'],true)) {
+                        throw new RuntimeException('Giao dịch không còn cho phép trò chuyện.');
                     }
                     $stmt=$conn->prepare('INSERT INTO barter_messages(barter_request_id,sender_id,body) VALUES(?,?,?)');
                     $stmt->bind_param('iis',$requestId,$userId,$body);$stmt->execute();$stmt->close();

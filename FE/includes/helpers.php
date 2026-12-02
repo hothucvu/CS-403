@@ -11,24 +11,29 @@ if (!function_exists('e')) {
     }
 }
 
-if (!function_exists('reuse_image_src')) {
-    function reuse_image_src(?string $value): string {
-        $value = trim((string)$value);
-        $fallback = './assets/image/ban-phim-co.png';
-        if ($value === '' || str_contains($value, '..') || preg_match('/[\x00-\x1F\\?#]/', $value)) return $fallback;
-        foreach (['./assets/image/', './assets/images/', './assets/uploads/'] as $prefix) {
-            if (str_starts_with($value, $prefix) && preg_match('/^[a-zA-Z0-9_\/.\-]+$/', $value)) {
-                return is_file(dirname(__DIR__) . '/' . substr($value, 2)) ? $value : $fallback;
-            }
-        }
-        return $fallback;
-    }
-}
-
 if (!function_exists('page_url')) {
     function page_url(string $page, array $params = []): string {
         return 'layout.php?' . http_build_query(
             ['page' => $page] + $params
         );
+    }
+}
+
+// Fallback khi PHP thiếu extension mbstring; ưu tiên iconv để xử lý Unicode.
+if (!function_exists('mb_strlen')) {
+    function mb_strlen(string $value, ?string $encoding='UTF-8'): int {
+        return function_exists('iconv_strlen') ? (int)iconv_strlen($value,$encoding ?: 'UTF-8') : strlen($value);
+    }
+}
+if (!function_exists('mb_substr')) {
+    function mb_substr(string $text,int $start,?int $length=null,?string $encoding='UTF-8'): string {
+        if(function_exists('iconv_substr'))return (string)iconv_substr($text,$start,$length??PHP_INT_MAX,$encoding ?: 'UTF-8');
+        return $length===null?substr($text,$start):substr($text,$start,$length);
+    }
+}
+if (!function_exists('mb_strimwidth')) {
+    function mb_strimwidth(string $text,int $start,int $width,string $trimMarker='',?string $encoding='UTF-8'): string {
+        $short=mb_substr($text,$start,$width,$encoding);
+        return mb_strlen($text,$encoding)>$width?$short.$trimMarker:$short;
     }
 }

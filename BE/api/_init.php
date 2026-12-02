@@ -3,6 +3,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../../FE/includes/helpers.php';
 function api_respond(array $payload, int $status=200): never {
     http_response_code($status);
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);

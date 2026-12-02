@@ -8,21 +8,18 @@ $registrationSuccess = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fullname = trim($_POST['fullname'] ?? '');
-    $email = strtolower(trim((string)($_POST['email'] ?? '')));
+    $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['password_confirmation'] ?? '';
 
     if (empty($_SESSION['csrf_token']) || !hash_equals((string)$_SESSION['csrf_token'], (string)($_POST['csrf_token'] ?? ''))) {
         http_response_code(403);
         $isError = true;
-        $statusMessage = 'Phiên làm việc không hợp lệ. Hãy tải lại trang.';
+        $statusMessage = 'Phiên thao tác không hợp lệ.';
     } elseif ($fullname === '' || $email === '' || $password === '') {
         $isError = true;
         $statusMessage = 'Vui lòng nhập đầy đủ thông tin.';
-    } elseif (mb_strlen($fullname) > 100 || mb_strlen($fullname) < 2) {
-        $isError = true;
-        $statusMessage = 'Họ tên phải từ 2 đến 100 ký tự.';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $isError = true;
         $statusMessage = 'Email không hợp lệ.';
     } elseif (strlen($password) < 8) {
@@ -67,8 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->execute();
                 $stmt->close();
 
-                $registrationSuccess = true;
-                $statusMessage = 'Đăng ký thành công!';
+                header('Location: layout.php?page=login', true, 303);
+                exit;
             }
         } catch (mysqli_sql_exception $e) {
             error_log($e->getMessage());

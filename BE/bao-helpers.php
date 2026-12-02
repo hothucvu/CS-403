@@ -1,6 +1,7 @@
 <?php
 // Tiện ích chung cho phần hệ thống sản phẩm, đơn hàng và quản trị.
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../FE/includes/helpers.php';
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 

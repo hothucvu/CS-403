@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="./assets/css/marketplace.css">
 <section class="mp-page">
-    <div class="mp-heading"><div><p class="mp-eyebrow">TÀI KHOẢN REUSE</p><h1>Hồ sơ cá nhân</h1><p>Cập nhật thông tin liên hệ và bảo vệ tài khoản của bạn.</p></div><a class="mp-link" href="layout.php?page=my-products">Quản lý tin đăng →</a></div>
+    <div class="mp-heading"><div><p class="mp-eyebrow">TÀI KHOẢN REUSE</p><h1>Hồ sơ cá nhân</h1><p>Cập nhật thông tin liên hệ và bảo vệ tài khoản của bạn.</p></div><a class="mp-link" href="layout.php?page=my-orders&amp;filter=listings">Tin đăng của tôi →</a></div>
     <?php if ($profileNotice !== ''): ?><p class="mp-alert mp-success" role="status"><?php echo e($profileNotice); ?></p><?php endif; ?>
     <?php if ($profileError !== ''): ?><p class="mp-alert mp-error" role="alert"><?php echo e($profileError); ?></p><?php endif; ?>
     <?php if ($profileUser): ?>

@@ -1,6 +1,7 @@
 <?php
 // Quản lý tin đăng của tài khoản. Tệp này được nạp trước header từ FE/layout.php.
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/transaction-events.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -85,10 +86,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ($myProductsError === '') {
+                reuse_event($conn,$myUserId,null,'listing_removed','Tin đăng đã xóa',
+                    'Tin đăng #'.$id.' đã được xóa khỏi ReUse.', 'layout.php?page=my-orders&filter=listings');
                 $conn->commit();
                 $transactionStarted = false;
                 $_SESSION['my_products_notice'] = 'Đã xóa tin đăng thành công.';
-                header('Location: layout.php?page=my-products');
+                header('Location: layout.php?page=my-orders&filter=listings');
                 exit;
             }
             $conn->rollback();
@@ -105,6 +108,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $newStatus = $action === 'hide' ? 'hidden' : 'active';
         $oldStatus = $action === 'hide' ? 'active' : 'hidden';
         try {
+            $conn->begin_transaction();
+            $check=$conn->prepare("SELECT id FROM barter_requests WHERE status IN ('accepted','review') AND (offered_product_id=? OR requested_product_id=?) LIMIT 1");
+            $check->bind_param('ii',$id,$id);$check->execute();$busy=$check->get_result()->fetch_assoc();$check->close();
+            if($busy)throw new RuntimeException('Sản phẩm đang trong giao dịch trao đổi nên chưa thể ẩn hoặc hiện.');
             $stmt = $conn->prepare(
                 'UPDATE products SET status = ? WHERE id = ? AND user_id = ? AND status = ?'
             );
@@ -112,14 +119,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
             $changed = $stmt->affected_rows;
             $stmt->close();
+            if ($changed === 1) {
+                reuse_event($conn,$myUserId,null,'listing_status','Trạng thái tin đăng thay đổi',
+                    'Sản phẩm #'.$id.' đã '.($newStatus==='hidden'?'ẩn':'hiển thị lại').'.',
+                    'layout.php?page=my-orders&filter=listings');
+            }
+            $conn->commit();
             $_SESSION['my_products_notice'] = $changed === 1
                 ? 'Đã cập nhật trạng thái tin đăng.'
                 : 'Không thể thay đổi tin đăng này.';
-            header('Location: layout.php?page=my-products');
+            header('Location: layout.php?page=my-orders&filter=listings');
             exit;
-        } catch (mysqli_sql_exception $exception) {
+        } catch (Throwable $exception) {
+            try {$conn->rollback();} catch(Throwable $ignored) {}
             error_log('My listings: ' . $exception->getMessage());
-            $myProductsError = 'Không thể cập nhật tin đăng.';
+            $myProductsError = $exception instanceof RuntimeException ? $exception->getMessage() : 'Không thể cập nhật tin đăng.';
         }
     }
 }

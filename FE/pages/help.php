@@ -1,8 +1,7 @@
 <link rel="stylesheet" href="./assets/css/bao.css">
-<section class="bao-page" id="guides">
-  <div class="bao-page-heading"><div><p class="bao-eyebrow">REUSE / HƯỚNG DẪN</p><h1>Hướng dẫn sử dụng ReUse</h1><p>Mua bán và trao đổi đồ cũ trong hệ thống demo CS403.</p></div></div>
-  <div class="bao-panel" id="buy"><h2>Mua hàng</h2><p>Đăng nhập, tìm sản phẩm đã được duyệt và có hình thức bán, thêm vào Giỏ hàng, rồi chọn Đặt hàng. Đơn demo thanh toán COD và có thể theo dõi trong mục <a href="layout.php?page=my-orders">Đơn mua</a>.</p></div>
-  <div class="bao-panel" id="sell"><h2>Đăng bán</h2><p>Chọn <a href="layout.php?page=create-product">Đăng bán</a>, nhập thông tin, tình trạng, giá và ảnh. Tin mới cần Admin duyệt để hiện trên trang chủ. Quản lý tại <a href="layout.php?page=my-products">Tin của tôi</a>.</p></div>
-  <div class="bao-panel" id="barter"><h2>Trao đổi</h2><p>Trong mục <a href="layout.php?page=barter">Trao đổi</a>, chọn một sản phẩm của mình và một sản phẩm của người khác. Gửi yêu cầu, theo dõi trạng thái, trò chuyện và chỉ xác nhận bàn giao khi hai bên đã thực hiện.</p></div>
-  <div class="bao-panel" id="privacy"><h2>Quyền riêng tư và an toàn</h2><p>Đây là bản demo phục vụ học tập, chưa tích hợp thanh toán hoặc vận chuyển thật. Không nhập mật khẩu, OTP hoặc thông tin thẻ vào Chatbox. Không đăng ảnh giấy tờ cá nhân. Đăng xuất khi dùng máy chung.</p></div>
-</section>
+<section class="bao-page"><div class="bao-page-heading"><div><p class="bao-eyebrow">REUSE / HƯỚNG DẪN</p><h1>Cách sử dụng ReUse</h1></div></div>
+<div class="bao-panel"><h2>Đăng bán</h2><p>Đăng nhập → chọn + Đăng bán → nhập thông tin và hình ảnh → chờ Admin duyệt → sản phẩm xuất hiện trên Trang chủ.</p></div>
+<div class="bao-panel"><h2>Mua hàng</h2><p>Chọn sản phẩm có nút Mua → Thêm vào giỏ → Xác nhận đặt hàng. Thêm vào giỏ không giữ riêng sản phẩm, chỉ khi đặt hàng được xác nhận mới ngừng hiển thị.</p></div>
+<div class="bao-panel"><h2>Trao đổi</h2><p>Chọn Trao đổi → chọn món của bạn và món muốn nhận → đối tác chấp nhận → hai bên xác nhận, trò chuyện → Admin duyệt → hoàn tất.</p></div>
+<div class="bao-panel"><h2>Đơn hàng và điểm</h2><p>Trong Đơn hàng, lọc Đơn mua / Đơn bán / Trao đổi / Tin đăng của tôi. Sau khi Admin xác nhận giao dịch thành công, hệ thống tự cộng điểm vào Ví điểm.</p></div>
+<div class="bao-panel"><h2>Bảo vệ tài khoản</h2><p>Không chia sẻ mật khẩu hoặc đường dẫn đặt lại mật khẩu. Truy cập Quên mật khẩu để yêu cầu liên kết đặt lại qua email. Phiên bản demo chưa thanh toán hoặc vận chuyển thật.</p></div></section>

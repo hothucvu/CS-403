@@ -5,7 +5,6 @@
 .reuse-ai-root button { cursor: pointer; }
 .reuse-ai-root > * { pointer-events: auto; }
 .reuse-ai-fab { display:flex; align-items:center; gap: 9px; background: linear-gradient(120deg, #126c45, #13975e); color:#fff; border:1px solid #fff5; border-radius: 999px; padding:13px 18px; font-weight:750 !important; font-size:14px !important; box-shadow:0 13px 34px #084a3233; transition:transform .18s, box-shadow .18s; }
-.reuse-ai-fab[hidden] { display:none !important; }
 .reuse-ai-fab:hover { transform: translateY(-3px); box-shadow: 0 18px 42px #084a3250; }
 .reuse-ai-fab > span:first-child { display:grid; place-items:center; background:#ffffff35; height:28px; width:28px; border-radius:50%; font-size:18px; }
 .reuse-ai-panel { width: min(390px, calc(100vw - 24px)); height: min(570px, calc(100dvh - 110px)); margin-bottom:12px; display:flex; flex-direction:column; background:#fff; border:1px solid #d8e7dd; border-radius:20px; overflow:hidden; box-shadow:0 22px 74px #112b2440; }

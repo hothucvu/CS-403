@@ -1,5 +1,5 @@
 <?php
-$detailStatusLabels=['pending'=>'Chờ phản hồi','accepted'=>'Đã đồng ý','rejected'=>'Từ chối','completed'=>'Hoàn tất'];
+$detailStatusLabels=['pending'=>'Chờ phản hồi','accepted'=>'Đã đồng ý','review'=>'Chờ Admin duyệt','rejected'=>'Từ chối','completed'=>'Hoàn tất'];
 ?>
 <link rel="stylesheet" href="./assets/css/notifications.css">
 <section class="reuse-extra-page">
@@ -28,10 +28,10 @@ $detailStatusLabels=['pending'=>'Chờ phản hồi','accepted'=>'Đã đồng �
   <h2>Người trao đổi với bạn</h2>
   <p><strong><?=e($partnerName)?></strong></p>
   <p>Đây là hồ sơ công khai, không hiển thị email hoặc địa chỉ cá nhân.</p>
-  <a class="reuse-btn" href="layout.php?page=public-profile&amp;id=<?=$partnerId?>">Xem thông tin người trao đổi</a>
+  <a class="reuse-btn" href="#chat">Mở khung chat</a>
  </div>
  <div class="reuse-panel" id="chat">
-  <h2>Trò chuyện về yêu cầu #<?=(int)$barterDetail['id']?></h2>
+  <h2>Khung chat giữa hai người trao đổi - yêu cầu #<?=(int)$barterDetail['id']?></h2>
   <div class="reuse-chat-log" id="reuse-chat-messages" data-request-id="<?=(int)$barterDetail['id']?>"
     data-last-id="<?=!empty($barterChatMessages)?(int)end($barterChatMessages)['id']:0?>" aria-live="polite">
    <?php foreach($barterChatMessages as $message):?>
@@ -42,7 +42,7 @@ $detailStatusLabels=['pending'=>'Chờ phản hồi','accepted'=>'Đã đồng �
    <?php endforeach; ?>
    <?php if(!$barterChatMessages):?><p class="reuse-chat-empty">Chưa có tin nhắn. Hãy bắt đầu cuộc trò chuyện.</p><?php endif;?>
   </div>
-  <?php if(in_array($barterDetail['status'],['pending','accepted'],true)):?>
+  <?php if(in_array($barterDetail['status'],['accepted','review'],true)):?>
    <form method="post" action="layout.php?page=barter-detail&amp;id=<?=(int)$barterDetail['id']?>#chat" class="reuse-chat-form">
     <input type="hidden" name="csrf_token" value="<?=e($_SESSION['csrf_token'])?>">
     <input type="hidden" name="chat_action" value="send">

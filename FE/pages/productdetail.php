@@ -4,11 +4,13 @@ $productId = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
 $product = null;
 if ($productId && $productId > 0) {
     $stmt = $conn->prepare("SELECT p.id, p.user_id, p.title, p.description, p.image_url, p.price, p.condition_percent,
-        p.transaction_type, p.created_at, u.fullname AS seller_name, u.reputation_score,
+        p.transaction_type, p.moderation_status, p.status, p.created_at, u.fullname AS seller_name, u.reputation_score,
         c.name AS category_name
         FROM products p JOIN users u ON u.id = p.user_id JOIN categories c ON c.id = p.category_id
-        WHERE p.id = ? AND p.status = 'active' AND p.moderation_status = 'approved' LIMIT 1");
-    $stmt->bind_param('i', $productId); $stmt->execute();
+        WHERE p.id = ? AND ( (p.status = 'active' AND p.moderation_status = 'approved') OR p.user_id = ? OR ? = 1 ) LIMIT 1");
+    $viewerId=(int)($_SESSION['user_id']??0);
+    $isAdmin=(int)(($_SESSION['role']??'')==='admin');
+    $stmt->bind_param('iii', $productId,$viewerId,$isAdmin); $stmt->execute();
     $product = $stmt->get_result()->fetch_assoc(); $stmt->close();
 }
 $typeLabels = ['sell' => 'Chỉ bán', 'barter' => 'Chỉ trao đổi', 'both' => 'Bán hoặc trao đổi'];
@@ -19,17 +21,18 @@ $typeLabels = ['sell' => 'Chỉ bán', 'barter' => 'Chỉ trao đổi', 'both' =
 <section class="detail-empty"><h1>Không tìm thấy sản phẩm</h1><p>Sản phẩm không tồn tại hoặc chưa được duyệt.</p><a href="layout.php?page=home">Xem sản phẩm khác</a></section>
 <?php else: ?>
 <section class="detail-wrap">
-  <div class="detail-media"><img src="<?php echo e(reuse_image_src((string)$product['image_url'])); ?>" alt="<?php echo e($product['title']); ?>"></div>
+  <div class="detail-media"><img src="<?php echo e($product['image_url'] ?: './assets/image/ban-phim-co.png'); ?>" alt="<?php echo e($product['title']); ?>"></div>
   <div class="detail-info"><span class="detail-category"><?php echo e($product['category_name']); ?></span><h1><?php echo e($product['title']); ?></h1><p class="detail-price"><?php echo number_format((float)$product['price'], 0, ',', '.'); ?> đ</p>
     <dl class="detail-meta"><div><dt>Độ mới</dt><dd><?php echo (int)$product['condition_percent']; ?>%</dd></div><div><dt>Hình thức</dt><dd><?php echo e($typeLabels[$product['transaction_type']] ?? $product['transaction_type']); ?></dd></div><div><dt>Người bán</dt><dd><?php echo e($product['seller_name']); ?> · <?php echo (int)$product['reputation_score']; ?> điểm uy tín</dd></div><div><dt>Ngày đăng</dt><dd><?php echo e(date('d/m/Y', strtotime($product['created_at']))); ?></dd></div></dl>
+    <?php if (isset($product['moderation_status']) && $product['moderation_status'] !== 'approved'): ?><p class="bao-alert">Sản phẩm đang chờ duyệt hoặc đã bị từ chối. Khách hàng khác chưa thể mua/đổi.</p><?php endif; ?>
     <div class="detail-actions">
       <?php if ((int)($product['user_id']) === (int)($_SESSION['user_id'] ?? 0)): ?><a href="layout.php?page=create-product&amp;id=<?php echo (int)$product['id']; ?>" class="detail-btn">Sửa tin của bạn</a>
-      <?php else: ?>
+      <?php elseif (($product['moderation_status']??'approved') === 'approved' && ($product['status']??'active') === 'active'): ?>
         <?php if (in_array($product['transaction_type'], ['sell','both'], true)): ?>
           <?php if (isset($_SESSION['user_id'])): ?><form method="post" action="layout.php?page=cart"><input type="hidden" name="csrf_token" value="<?php echo e($_SESSION['csrf_token']); ?>"><input type="hidden" name="cart_action" value="add"><input type="hidden" name="product_id" value="<?php echo (int)$product['id']; ?>"><button type="submit" class="detail-btn">🛒 Thêm vào giỏ</button></form>
           <?php else: ?><a href="layout.php?page=login" class="detail-btn">Đăng nhập để mua</a><?php endif; ?>
         <?php endif; ?>
-        <?php if (in_array($product['transaction_type'], ['barter','both'], true)): ?><a href="layout.php?page=barter" class="detail-btn detail-outline">Đề nghị trao đổi</a><?php endif; ?>
+        <?php if (in_array($product['transaction_type'], ['barter','both'], true)): ?><a href="layout.php?page=barter&amp;requested=<?php echo (int)$product['id']; ?>" class="detail-btn detail-outline">Đề nghị trao đổi</a><?php endif; ?>
       <?php endif; ?>
     </div>
   </div>

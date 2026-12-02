@@ -6,11 +6,9 @@
     <?php if ($statusMessage !== ''): ?>
         <p class="auth-message <?php echo $isError ? 'auth-error' : 'auth-success'; ?>"><?php echo e($statusMessage); ?></p>
     <?php endif; ?>
-    <?php if ($registrationSuccess): ?>
-        <p><a href="layout.php?page=login">Đến trang đăng nhập</a></p>
-    <?php else: ?>
+    
         <form method="post" action="layout.php?page=register" class="auth-form">
-            <input type="hidden" name="csrf_token" value="<?php echo e($_SESSION['csrf_token'] ?? ''); ?>">
+<input type="hidden" name="csrf_token" value="<?=e($_SESSION['csrf_token'] ?? '')?>">
             <label for="fullname">Họ và tên</label>
             <input id="fullname" name="fullname" required maxlength="100" value="<?php echo e($_POST['fullname'] ?? ''); ?>">
             <label for="email">Email</label>
@@ -22,5 +20,4 @@
             <button type="submit">Đăng ký</button>
         </form>
         <p class="auth-subtitle">Đã có tài khoản? <a href="layout.php?page=login">Đăng nhập</a></p>
-    <?php endif; ?>
 </section>

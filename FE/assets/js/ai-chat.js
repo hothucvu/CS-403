@@ -19,7 +19,6 @@
 
   function show(open) {
     panel.hidden = !open;
-    fab.hidden = open;
     fab.setAttribute('aria-expanded', String(open));
     fab.setAttribute('aria-label', open ? 'Trợ lý ReUse đang mở' : 'Mở trợ lý chat ReUse');
     if (open) { input.focus(); messages.scrollTop = messages.scrollHeight; }

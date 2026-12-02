@@ -16,7 +16,7 @@ try {
     if (!isset($orders[$sort])) api_respond(['error' => 'Kiểu sắp xếp không hợp lệ'], 400);
 
     $cacheKey = http_build_query(compact('page','perPage','search','categoryId','type','minPrice','maxPrice','sort'));
-    [$data, $hit] = api_cache('products:' . $cacheKey, 20, static function () use ($conn,$page,$perPage,$search,$categoryId,$type,$minPrice,$maxPrice,$orders,$sort) {
+    [$data, $hit] = api_cache('products:' . $cacheKey, 0, static function () use ($conn,$page,$perPage,$search,$categoryId,$type,$minPrice,$maxPrice,$orders,$sort) {
         $clauses = ["p.status = 'active'", "p.moderation_status = 'approved'", 'p.price BETWEEN ? AND ?'];
         $types = 'dd'; $params = [$minPrice, $maxPrice];
         if ($search !== '') { $clauses[] = '(p.title LIKE ? OR p.description LIKE ?)'; $types .= 'ss'; $params[] = '%' . $search . '%'; $params[] = '%' . $search . '%'; }
@@ -26,7 +26,7 @@ try {
         $count = $conn->prepare("SELECT COUNT(*) FROM products p WHERE $where");
         $count->bind_param($types, ...$params);$count->execute();$total = (int)$count->get_result()->fetch_column();$count->close();
         $offset = ($page - 1) * $perPage;
-        $sql = "SELECT p.id, p.title, p.description, p.image_url, p.price, p.condition_percent,
+                $sql = "SELECT p.id, p.user_id, p.title, p.description, p.image_url, p.price, p.condition_percent,
                        p.transaction_type, p.created_at, c.name AS category, u.fullname AS seller
                 FROM products p JOIN categories c ON c.id = p.category_id JOIN users u ON u.id = p.user_id
                 WHERE $where ORDER BY {$orders[$sort]} LIMIT ? OFFSET ?";

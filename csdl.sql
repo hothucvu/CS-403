@@ -1,6 +1,4 @@
--- CSDL ReUse, khởi tạo cho máy mới. Không có DROP / DELETE.
-CREATE DATABASE IF NOT EXISTS `cs403` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `cs403`;
+
 
 -- 1. BẢNG NGƯỜI DÙNG (USERS)
 CREATE TABLE IF NOT EXISTS users (

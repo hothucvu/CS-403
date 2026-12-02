@@ -7,7 +7,7 @@ header('Cache-Control: no-store, private, max-age=0');
 header('X-Content-Type-Options: nosniff');
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-require_once __DIR__ . '/../ai-chat-core.php';
+require_once __DIR__ . '/../../AI/chatbox/ai-chat-core.php';
 
 function reuse_chat_reply(int $status, array $payload): never {
     http_response_code($status);

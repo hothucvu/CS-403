@@ -1,28 +1,23 @@
-"""Optional demo API for the CS403 AI workstream.
-
-This is NOT a trained image classifier. Real model integration remains separate.
-Run locally only: python app.py (after installing Flask).
-"""
-from flask import Flask, jsonify, request
+from flask import Flask, request, jsonify
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
-
-@app.post('/api/auto-tag')
+@app.route('/api/auto-tag', methods=['POST'])
 def auto_tag_item():
-    image = request.files.get('image')
-    if image is None or not image.filename:
-        return jsonify({'error': 'Chưa có ảnh sản phẩm.'}), 400
-    if not (image.mimetype or '').startswith('image/'):
-        return jsonify({'error': 'Tệp gửi lên không phải ảnh.'}), 415
+    # Nhận ảnh sản phẩm đồ cũ do người dùng tải lên
+    if 'image' not in request.files:
+        return jsonify({'error': 'Không tìm thấy file ảnh'}), 400
+    
+    file = request.files['image']
+    
+    # [Logic AI xử lý auto-tagging ở đây]
+    # Ví dụ trả về kết quả giả lập cho Frontend/Backend gọi thử:
+    mock_tags = ["Đồ điện tử", "Laptop cũ", "Lenovo"]
+    
     return jsonify({
-        'status': 'demo',
-        'suggested_tags': [],
-        'method': 'stub_not_ai',
-        'message': 'Chưa tích hợp mô hình nhận dạng ảnh. Vui lòng nhập danh mục thủ công.'
+        'status': 'success',
+        'suggested_tags': mock_tags
     })
 
-
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5000, debug=False)
+    app.run(host='0.0.0.0', port=5000, debug=True)

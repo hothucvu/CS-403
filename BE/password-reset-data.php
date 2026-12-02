@@ -95,7 +95,7 @@ if ($resetIsPost) {
                     $stmt->bind_param('i', $uid);
                     $stmt->execute(); $stmt->close();
                     $conn->commit();
-                    $_SESSION['auth_notice'] = 'Đặt lại mật khẩu thành công. Hãy đăng nhập bằng mật khẩu mới.';
+                    // Không hiển thị thông báo thành công khi quay về trang đăng nhập.
                     header('Location: layout.php?page=login', true, 303);
                     exit;
                 }

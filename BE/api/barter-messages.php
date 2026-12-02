@@ -14,7 +14,7 @@ if (!$id || $since===false) {
  http_response_code(400);echo json_encode(['error'=>'bad_request']);exit;
 }
 try {
- $stmt=$conn->prepare('SELECT id FROM barter_requests WHERE id=? AND (sender_id=? OR receiver_id=?) LIMIT 1');
+ $stmt=$conn->prepare("SELECT id FROM barter_requests WHERE id=? AND status IN ('accepted','review','completed') AND (sender_id=? OR receiver_id=?) LIMIT 1");
  $stmt->bind_param('iii',$id,$userId,$userId);$stmt->execute();$allowed=(bool)$stmt->get_result()->fetch_assoc();$stmt->close();
  if (!$allowed) {http_response_code(404);echo json_encode(['error'=>'not_found']);exit;}
  $stmt=$conn->prepare('SELECT m.id,m.sender_id,m.body,m.created_at,u.fullname AS sender_name

@@ -1,26 +1,12 @@
-# ReUse local secrets and generated files
 /BE/ai-chat.local.php
-.env
-.env.*
-!.env.example
+/.env
+/.env.*
 /FE/assets/uploads/*
 !/FE/assets/uploads/.gitignore
-*.sql.bak
-*_backup.sql
-*backup*.sql
-*.rar
-*.zip
-.DS_Store
-Thumbs.db
+/vendor/
+/node_modules/
 
 /BE/ai-chat.local.php
-
+/BE/gemini.local.php
 .env
-
-.env.*
-
-/BE/ai-chat.local.php
-
-.env
-
 .env.*

@@ -1,34 +1,32 @@
-.barter-page{max-width:1160px;margin:30px auto 70px;padding:0 20px;color:#18283f;font-family:Arial,sans-serif}
-.barter-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
-.barter-head h1{font-size:32px;margin:6px 0 12px}.barter-head p{color:#6d7d90}.barter-head>a{color:#2563eb;text-decoration:none}
-.barter-eyebrow{font-size:12px!important;letter-spacing:2px;color:#2563eb!important;font-weight:700}
-.barter-box{background:white;border:1px solid #e5eaf1;border-radius:12px;padding:23px;margin-bottom:22px}
-.barter-box h2{font-size:20px;margin:0 0 19px}.barter-box>p{line-height:1.6;color:#66788c}
-.barter-form{display:grid;gap:12px}.barter-form label{font-size:14px;font-weight:700}.barter-form select{width:100%;max-width:680px;border:1px solid #d8e0ea;border-radius:8px;padding:12px;font-size:15px;background:#fff;color:#18283f}
-.barter-btn{border:none;border-radius:7px;padding:11px 16px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;font-size:14px;width:fit-content}.barter-btn:hover{background:#1e40af}.barter-btn-light{background:#fef2f2;color:#b91c1c}.barter-btn-light:hover{background:#fee2e2}
-.barter-hint{font-size:13px;margin:18px 0 0}.barter-message{padding:15px;border-radius:9px;margin-bottom:18px}.barter-ok{background:#ddfae5;color:#166534}.barter-err{background:#fee2e2;color:#9f1239}
-.barter-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.barter-request{border-top:1px solid #e5eaf1;padding:14px 0}.barter-request p{font-size:14px;line-height:1.6;margin:2px 0 10px}.barter-status{display:inline-block;font-size:12px;padding:5px 10px;border-radius:12px;background:#f0f4fa;color:#31425a}
-.barter-actions{display:flex;gap:10px;margin-top:14px}.barter-actions form{margin:0}
-@media(max-width:760px){.barter-cols{grid-template-columns:1fr}.barter-head{align-items:start;flex-direction:column}.barter-head h1{font-size:27px}}
-
-/* Bảng quản lý trao đổi kiểu danh sách đơn hàng */
-.barter-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-.barter-table{width:100%;border-collapse:collapse;min-width:940px;text-align:left;font-size:14px}
-.barter-table th{background:#f4f7fb;color:#42536a;padding:14px 12px;font-size:13px;font-weight:700}
-.barter-table td{padding:15px 12px;border-bottom:1px solid #e8edf3;vertical-align:middle}
-.barter-table tbody tr:hover{background:#fafcfe}
-.barter-table td>small,.barter-table td small{display:block;margin-top:7px;font-size:12px;color:#65768d}
-.barter-product-cell{display:flex;align-items:center;gap:10px;min-width:175px}
-.barter-product-cell img{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#f6f8fa;flex-shrink:0}
-.barter-product-cell strong{display:block;font-size:13px;line-height:1.4}
-.barter-product-cell a,.barter-text-link{display:block;margin-top:6px;color:#2563eb;font-size:12px;text-decoration:none}
-.barter-row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:170px}
-.barter-row-actions form{margin:0}
-.barter-row-actions .barter-btn{padding:8px 10px;font-size:12px}
-.barter-link-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.barter-btn-outline{background:#eff6ff;color:#1d4ed8}
-.barter-btn-outline:hover{background:#dbeafe}
-.barter-status.status-pending{background:#fff7ed;color:#9a3412}
-.barter-status.status-accepted{background:#eff6ff;color:#1d4ed8}
-.barter-status.status-rejected{background:#fef2f2;color:#b91c1c}
-.barter-status.status-completed{background:#ecfdf5;color:#047857}
+.barter-page { max-width: 1160px; margin: 30px auto 70px; padding: 0 20px; color: var(--ink); }
+.barter-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.barter-head h1 { font-size: 32px; margin: 6px 0 12px; letter-spacing: -.03em; }
+.barter-head p { color: var(--muted); }
+.barter-head > a { color: var(--swap); font-weight: 700; text-decoration: none; }
+.barter-head > a:hover { text-decoration: underline; }
+.barter-eyebrow { font-size: 12px !important; letter-spacing: 2px; color: var(--swap) !important; font-weight: 800; }
+.barter-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 23px; margin-bottom: 22px; box-shadow: var(--shadow-sm); }
+.barter-box h2 { font-size: 20px; margin: 0 0 19px; }
+.barter-box > p { line-height: 1.6; color: var(--muted); }
+.barter-form { display: grid; gap: 12px; }
+.barter-form label { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.barter-form select { width: 100%; max-width: 680px; height: 46px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0 12px; font: inherit; font-size: 15px; background: var(--surface); color: var(--ink); transition: border-color var(--transition), box-shadow var(--transition); }
+.barter-form select:focus { outline: none; border-color: var(--swap); box-shadow: 0 0 0 3px var(--swap-soft); }
+.barter-btn { border: none; border-radius: var(--radius-pill); padding: 11px 18px; background: var(--swap); color: #fff; font: inherit; font-weight: 700; cursor: pointer; font-size: 14px; width: fit-content; transition: background var(--transition), transform var(--transition); }
+.barter-btn:hover { background: var(--swap-hover); transform: translateY(-1px); }
+.barter-btn-light { background: var(--danger-bg); color: var(--danger-text); }
+.barter-btn-light:hover { background: #FECACA; }
+.barter-hint { font-size: 13px; margin: 18px 0 0; color: var(--muted); }
+.barter-message { padding: 15px; border-radius: var(--radius-md); margin-bottom: 18px; }
+.barter-ok { background: var(--success-bg); color: var(--success-text); }
+.barter-err { background: var(--danger-bg); color: var(--danger-text); }
+.barter-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.barter-request { border-top: 1px solid var(--border); padding: 14px 0; }
+.barter-request p { font-size: 14px; line-height: 1.6; margin: 2px 0 10px; }
+.barter-status { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: var(--radius-pill); background: var(--swap-soft); color: var(--swap); }
+.barter-actions { display: flex; gap: 10px; margin-top: 14px; }
+.barter-actions form { margin: 0; }
+@media (max-width: 760px) { .barter-cols { grid-template-columns: 1fr; } .barter-head { align-items: start; flex-direction: column; } .barter-head h1 { font-size: 27px; } }.reuse-product-preview{display:flex;align-items:flex-start;gap:15px;padding:13px;border:1px solid var(--border);background:#f9fcfb;border-radius:12px;margin:3px 0 15px;max-width:700px}
+.reuse-product-preview[hidden]{display:none}.reuse-product-preview img{width:130px;height:115px;object-fit:cover;border-radius:9px}
+.reuse-product-preview strong{display:block;color:var(--ink);margin-bottom:8px}.reuse-product-preview p{margin:4px 0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.barter-actions{flex-wrap:wrap;align-items:center}.barter-actions .barter-btn{text-decoration:none}
