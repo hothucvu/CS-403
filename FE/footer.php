@@ -1,4 +1,3 @@
-
     </div>
 </main>
 
@@ -6,9 +5,7 @@
     <div class="footer-container">
 
         <div class="footer-column footer-about">
-            <a href="layout.php?page=home" class="footer-logo">
-                Re<span>Use</span>
-            </a>
+            <a href="layout.php?page=home" class="footer-logo">Re<span>Use</span></a>
 
             <p>
                 ReUse là nền tảng trao đổi và mua bán đồ cũ,
@@ -22,6 +19,7 @@
             <a href="layout.php?page=home">Trang chủ</a>
             <a href="layout.php?page=home">Sản phẩm</a>
             <a href="layout.php?page=create-product">Đăng bán sản phẩm</a>
+            <a href="layout.php?page=my-products">Tin của tôi</a>
         </div>
 
         <div class="footer-column">
@@ -38,6 +36,8 @@
         </div>
 
     </div>
+
+    <hr class="footer-divider">
 
     <div class="footer-bottom">
         <p>© 2026 ReUse. All rights reserved.</p>
