@@ -239,3 +239,193 @@
         flex-direction: column;
     }
 }
+/* =========================================================
+   Dropdown "Tài khoản"
+   ========================================================= */
+.nav-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.nav-ico {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+/* Nút "Tài khoản ▾" */
+.nav-link.nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.nav-link.nav-dropdown-toggle:hover,
+.nav-dropdown.is-open .nav-dropdown-toggle {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.nav-chevron {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition);
+}
+
+.nav-dropdown.is-open .nav-chevron {
+    transform: rotate(180deg);
+}
+
+/* Huy hiệu số thông báo chưa đọc (cam nhấn) */
+.nav-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: #EA580C;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Bảng menu thả xuống */
+.nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 60;
+    width: 260px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    animation: nav-menu-in .16s ease;
+}
+
+.nav-dropdown-menu[hidden] {
+    display: none;
+}
+
+@keyframes nav-menu-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.nav-menu-head {
+    padding: 10px 12px 8px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.nav-menu-head strong {
+    display: block;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: var(--fs-base);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.nav-menu-item:hover,
+.nav-menu-item:focus-visible {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.nav-menu-item .nav-badge {
+    margin-left: auto;
+}
+
+/* "Trao đổi" mang màu cam, khớp badge Trao đổi ở trang chủ */
+.nav-menu-item.is-swap .nav-ico {
+    color: #EA580C;
+}
+
+.nav-menu-item.is-swap:hover,
+.nav-menu-item.is-swap:focus-visible {
+    background: var(--swap-soft);
+    color: var(--swap);
+}
+
+.nav-menu-item.is-danger:hover,
+.nav-menu-item.is-danger:focus-visible {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.nav-menu-divider {
+    height: 1px;
+    margin: 6px 4px;
+    background: var(--border);
+}
+
+.nav-dropdown-menu form {
+    margin: 0;
+}
+
+/* Điện thoại: menu trải rộng ngay dưới header */
+@media (max-width: 600px) {
+    .nav-dropdown {
+        position: static;
+    }
+
+    .nav-dropdown-menu {
+        top: 100%;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-height: calc(100vh - 140px);
+        max-height: calc(100dvh - 140px);
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-dropdown-menu {
+        animation: none;
+    }
+
+    .nav-chevron {
+        transition: none;
+    }
+}
