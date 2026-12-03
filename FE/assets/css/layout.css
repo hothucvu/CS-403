@@ -1,0 +1,241 @@
+
+.reuse-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--brand);
+    color: #fff;
+    border-radius: var(--radius-md);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.logo-text {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    color: var(--ink);
+}
+
+.logo-text span,
+.footer-logo span {
+    color: var(--brand);
+}
+
+
+/* Navigation */
+.header-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 6px;
+}
+
+.header-nav form {
+    margin: 0;
+}
+
+.nav-link {
+    padding: 8px 11px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--ink-soft);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--brand);
+    background: var(--brand-soft);
+}
+
+.nav-link.nav-admin {
+    color: var(--swap);
+}
+
+.nav-link.nav-admin:hover {
+    color: var(--swap-hover);
+    background: var(--swap-soft);
+}
+
+.nav-logout {
+    font-family: inherit;
+}
+
+.nav-button,
+.nav-cta {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
+}
+
+.nav-button:hover,
+.nav-cta:hover {
+    background: var(--brand-hover);
+    transform: translateY(-1px);
+}
+
+/* ===== MAIN ===== */
+.main-content {
+    width: 100%;
+    min-height: 60vh;
+    padding: 30px 20px 60px;
+}
+
+.content-container {
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+/* ===== FOOTER ===== */
+.reuse-footer {
+    width: 100%;
+    background: #0F2E1C;
+    color: #D1E7D9;
+    padding: 56px 20px 0;
+}
+
+.footer-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 48px;
+    padding-bottom: 44px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    text-decoration: none;
+}
+
+.reuse-footer .footer-logo span {
+    color: #4ADE80;
+}
+
+.footer-column h3 {
+    margin: 4px 0 18px;
+    color: #fff;
+    font-size: var(--fs-base);
+    font-weight: 700;
+}
+
+.footer-column p {
+    margin: 0 0 10px;
+    color: #A7C4B2;
+    font-size: var(--fs-sm);
+    line-height: 1.75;
+}
+
+.footer-column > a:not(.footer-logo) {
+    display: block;
+    margin-bottom: 12px;
+    color: #A7C4B2;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    transition: color var(--transition), transform var(--transition);
+}
+
+.footer-column > a:not(.footer-logo):hover {
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.footer-divider {
+    max-width: var(--container);
+    margin: 0 auto;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.footer-bottom {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #7FA38D;
+    font-size: var(--fs-xs);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 950px) {
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .main-content {
+        padding: 20px 12px 40px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
