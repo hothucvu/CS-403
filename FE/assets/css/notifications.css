@@ -1,0 +1,58 @@
+.reuse-extra-page{max-width:1150px;margin:25px auto 65px;padding:0 12px;color:#263443}
+.reuse-extra-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:23px}
+.reuse-extra-header h1{font-size:29px;line-height:1.25;margin:3px 0 10px}
+.reuse-extra-header p{margin:0;color:#65758b}
+.reuse-subtitle{color:#2563eb!important;font-size:12px!important;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px!important}
+.reuse-panel{background:white;border:1px solid #e3eaf2;border-radius:14px;padding:22px;margin-bottom:22px}
+.reuse-panel h2{font-size:20px;margin:0 0 16px}
+.reuse-btn,.reuse-btn-light{font:inherit;font-size:13px;font-weight:700;border:none;border-radius:8px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap}
+.reuse-btn{background:#2563eb;color:#fff}
+.reuse-btn:hover{background:#1e40af}
+.reuse-btn-light{background:#edf3ff;color:#1d4ed8}
+.reuse-btn-light:hover{background:#dbeafe}
+.reuse-error{background:#fee2e2;color:#991b1b;padding:13px 16px;border-radius:10px}
+.reuse-notification{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:1px solid #e8edf3;padding:19px 11px}
+.reuse-notification:last-child{border-bottom:none}
+.reuse-notification.is-unread{background:#f1f7ff;border-radius:9px}
+.reuse-notification-content{flex:1;min-width:0}
+.reuse-notification-content p{margin:8px 0;color:#42526b;overflow-wrap:anywhere}
+.reuse-notification-content time,.reuse-chat-msg time{color:#78879b;font-size:12px}
+.reuse-notification-title{display:flex;align-items:center;gap:8px}
+.reuse-unread-dot{display:inline-block;background:#2563eb;width:9px;height:9px;border-radius:50%;flex:none}
+.reuse-notification-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reuse-notification-actions form{margin:0}
+.reuse-notice-link{white-space:nowrap}
+.reuse-unread-count{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:20px;background:#d62839;color:white;font-size:11px;font-weight:750;padding:0 5px}
+.reuse-unread-count[hidden]{display:none!important}
+.reuse-data-table{border-collapse:collapse;min-width:760px;width:100%;font-size:14px}
+.reuse-data-table th{background:#f5f8fc;text-align:left;padding:13px;color:#475569}
+.reuse-data-table td{padding:13px;border-bottom:1px solid #e5ebf3}
+.reuse-data-table td a{color:#2563eb;text-decoration:none}
+.reuse-table-scroll{overflow-x:auto}
+.reuse-summary-row{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap;color:#65758b}
+.reuse-status-tag{font-size:13px;font-weight:700;border-radius:20px;padding:7px 14px;background:#eff6ff;color:#1d4ed8}
+.reuse-status-tag.status-rejected{background:#fef2f2;color:#b91c1c}
+.reuse-status-tag.status-completed{background:#d1fae5;color:#065f46}
+.reuse-status-tag.status-pending{background:#ffedd5;color:#9a3412}
+.reuse-trade-products{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reuse-trade-product img{display:block;width:100%;height:210px;object-fit:contain;border-radius:10px;background:#f8fafc;margin:12px 0}
+.reuse-trade-product h2{margin:10px 0 7px}
+.reuse-profile-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.reuse-profile-products a{display:flex;gap:8px;flex-direction:column;background:#f8fafc;padding:14px;border-radius:9px;text-decoration:none;color:#1e3a5f}
+.reuse-profile-products a span{font-size:13px}
+.reuse-chat-log{height:355px;overflow-y:auto;background:#f7f9fc;border:1px solid #e4eaf2;border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:11px}
+.reuse-chat-msg{max-width:80%;align-self:flex-start;padding:12px 14px;border:1px solid #e3eaf2;border-radius:12px;background:#fff;overflow-wrap:anywhere}
+.reuse-chat-msg.mine{align-self:flex-end;background:#e9f2ff;border-color:#c9ddff}
+.reuse-chat-msg strong{font-size:12px;color:#1d4ed8}
+.reuse-chat-msg p{white-space:pre-wrap;margin:7px 0;line-height:1.5}
+.reuse-chat-empty{margin:auto;color:#758399;font-size:14px}
+.reuse-chat-form{display:grid;gap:11px;margin-top:17px}
+.reuse-chat-form label{font-size:14px;font-weight:700}
+.reuse-chat-form textarea{padding:12px;border:1px solid #cbd5e1;border-radius:9px;resize:vertical;font:inherit}
+.reuse-chat-form .reuse-btn{justify-self:start}
+@media(max-width:750px){.reuse-extra-header h1{font-size:24px}.reuse-notification{flex-direction:column}.reuse-notification-actions{width:100%}.reuse-trade-products{grid-template-columns:1fr}.reuse-chat-msg{max-width:94%}}
+
+/* Menu đủ chỗ cho Thông báo và Đơn bán ở màn hình nhỏ. */
+.header-container{flex-wrap:wrap}
+.header-nav{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.header-nav{justify-content:flex-start}.reuse-extra-page{padding:0 4px}}

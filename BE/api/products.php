@@ -16,7 +16,7 @@ try {
     if (!isset($orders[$sort])) api_respond(['error' => 'Kiểu sắp xếp không hợp lệ'], 400);
 
     $cacheKey = http_build_query(compact('page','perPage','search','categoryId','type','minPrice','maxPrice','sort'));
-    [$data, $hit] = api_cache('products:' . $cacheKey, 20, static function () use ($conn,$page,$perPage,$search,$categoryId,$type,$minPrice,$maxPrice,$orders,$sort) {
+    [$data, $hit] = api_cache('products:' . $cacheKey, 0, static function () use ($conn,$page,$perPage,$search,$categoryId,$type,$minPrice,$maxPrice,$orders,$sort) {
         $clauses = ["p.status = 'active'", "p.moderation_status = 'approved'", 'p.price BETWEEN ? AND ?'];
         $types = 'dd'; $params = [$minPrice, $maxPrice];
         if ($search !== '') { $clauses[] = '(p.title LIKE ? OR p.description LIKE ?)'; $types .= 'ss'; $params[] = '%' . $search . '%'; $params[] = '%' . $search . '%'; }

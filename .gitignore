@@ -1,0 +1,7 @@
+/BE/ai-chat.local.php
+/.env
+/.env.*
+/FE/assets/uploads/*
+!/FE/assets/uploads/.gitignore
+/vendor/
+/node_modules/

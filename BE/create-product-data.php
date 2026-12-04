@@ -1,6 +1,7 @@
 <?php
 // Đăng và sửa tin bán/trao đổi. Chạy trước header vì có chuyển hướng PRG.
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/transaction-events.php';
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
 if (empty($_SESSION['user_id'])) { header('Location: layout.php?page=login'); exit; }
 
@@ -59,6 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $listingError === '') {
         }
     }
 
+    if ($listingError === '' && $editingId > 0) {
+        $busy=$conn->prepare("SELECT id FROM barter_requests WHERE status IN ('accepted','review') AND (offered_product_id=? OR requested_product_id=?) LIMIT 1");
+        $busy->bind_param('ii',$editingId,$editingId);$busy->execute();$locked=$busy->get_result()->fetch_assoc();$busy->close();
+        if($locked)$listingError='Sản phẩm đang có giao dịch trao đổi đã được đồng ý nên chưa thể sửa.';
+    }
     $newFilePath = null;
     $imageUrl = (string) ($editProduct['image_url'] ?? '');
     if ($listingError === '') {
@@ -99,6 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $listingError === '') {
 
     if ($listingError === '') {
         try {
+            $conn->begin_transaction();
             $price = (float) $listingForm['price'];
             $condition = (int) $listingForm['condition_percent'];
             $categoryId = (int) $listingForm['category_id'];
@@ -112,10 +119,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $listingError === '') {
                 $stmt = $conn->prepare("INSERT INTO products (user_id, category_id, title, description, image_url, price, condition_percent, transaction_type, moderation_status, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'active')");
                 $stmt->bind_param('iisssdis', $listingUserId, $categoryId, $title, $description, $imageUrl, $price, $condition, $type);
             }
-            $stmt->execute(); $stmt->close();
-            $_SESSION['my_products_notice'] = $editingId > 0 ? 'Đã cập nhật tin đăng.' : 'Đăng sản phẩm thành công!';
-            header('Location: layout.php?page=my-products'); exit;
-        } catch (mysqli_sql_exception $exception) {
+            $stmt->execute();
+            if ($editingId > 0 && $stmt->affected_rows !== 1) throw new RuntimeException('Không tìm thấy sản phẩm đang sửa.');
+            $newId=$editingId ?: (int)$conn->insert_id;
+            $stmt->close();
+            reuse_event($conn,$listingUserId,null,'listing_pending','Tin đăng đang chờ duyệt',
+                'Sản phẩm #'.$newId.' đã gửi để Admin kiểm tra.', 'layout.php?page=my-orders&filter=listings');
+            $admins=$conn->query("SELECT id FROM users WHERE role='admin' LIMIT 100")->fetch_all(MYSQLI_ASSOC);
+            foreach($admins as $admin)reuse_event($conn,(int)$admin['id'],$listingUserId,'listing_pending','Có sản phẩm chờ duyệt',
+                'Người dùng vừa gửi tin #'.$newId.'.','layout.php?page=admin-products');
+            $conn->commit();
+            $_SESSION['my_products_notice'] = 'Tin đăng đã được gửi chờ duyệt.';
+            header('Location: layout.php?page=my-orders&filter=listings'); exit;
+        } catch (Throwable $exception) {
+            try { $conn->rollback(); } catch (Throwable $ignored) {}
             error_log('Create/edit listing: ' . $exception->getMessage());
             if ($newFilePath !== null && is_file($newFilePath)) { unlink($newFilePath); }
             $listingError = 'Không thể lưu sản phẩm. Vui lòng kiểm tra database.';

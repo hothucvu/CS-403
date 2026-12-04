@@ -26,4 +26,7 @@
 .barter-status { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: var(--radius-pill); background: var(--swap-soft); color: var(--swap); }
 .barter-actions { display: flex; gap: 10px; margin-top: 14px; }
 .barter-actions form { margin: 0; }
-@media (max-width: 760px) { .barter-cols { grid-template-columns: 1fr; } .barter-head { align-items: start; flex-direction: column; } .barter-head h1 { font-size: 27px; } }
+@media (max-width: 760px) { .barter-cols { grid-template-columns: 1fr; } .barter-head { align-items: start; flex-direction: column; } .barter-head h1 { font-size: 27px; } }.reuse-product-preview{display:flex;align-items:flex-start;gap:15px;padding:13px;border:1px solid var(--border);background:#f9fcfb;border-radius:12px;margin:3px 0 15px;max-width:700px}
+.reuse-product-preview[hidden]{display:none}.reuse-product-preview img{width:130px;height:115px;object-fit:cover;border-radius:9px}
+.reuse-product-preview strong{display:block;color:var(--ink);margin-bottom:8px}.reuse-product-preview p{margin:4px 0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.barter-actions{flex-wrap:wrap;align-items:center}.barter-actions .barter-btn{text-decoration:none}

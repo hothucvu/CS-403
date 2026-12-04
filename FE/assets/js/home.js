@@ -108,15 +108,16 @@
     function renderActions(item, detailUrl, buyable, isOwner) {
         var box = el("div", "product-actions");
         box.appendChild(link("product-secondary", detailUrl, "Chi tiết"));
-
         if (isOwner) {
             box.appendChild(el("span", "product-owned", "Tin của bạn"));
-        } else if (!buyable) {
-            box.appendChild(link("product-primary is-swap", "layout.php?page=barter", "Trao đổi"));
-        } else if (currentUserId > 0) {
-            box.appendChild(renderCartForm(item.id));
         } else {
-            box.appendChild(link("product-primary", "layout.php?page=login", "Đăng nhập để mua"));
+            if (buyable) {
+                if (currentUserId > 0) box.appendChild(renderCartForm(item.id));
+                else box.appendChild(link("product-primary", "layout.php?page=login", "Đăng nhập để mua"));
+            }
+            if (item.transaction_type === "barter" || item.transaction_type === "both") {
+                box.appendChild(link("product-primary is-swap", "layout.php?page=barter&requested=" + encodeURIComponent(item.id), "🔁 Trao đổi"));
+            }
         }
         return box;
     }

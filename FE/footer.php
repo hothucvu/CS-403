@@ -19,14 +19,14 @@
             <a href="layout.php?page=home">Trang chủ</a>
             <a href="layout.php?page=home">Sản phẩm</a>
             <a href="layout.php?page=create-product">Đăng bán sản phẩm</a>
-            <a href="layout.php?page=my-products">Tin của tôi</a>
+            <a href="layout.php?page=my-orders&amp;filter=listings">Tin đăng của tôi</a>
         </div>
 
         <div class="footer-column">
             <h3>Hỗ trợ</h3>
-            <a href="#">Hướng dẫn mua hàng</a>
-            <a href="#">Hướng dẫn bán hàng</a>
-            <a href="#">Chính sách bảo mật</a>
+            <a href="layout.php?page=help">Hướng dẫn mua hàng</a>
+            <a href="layout.php?page=help">Hướng dẫn bán hàng</a>
+            <a href="layout.php?page=help">Chính sách bảo mật</a>
         </div>
 
         <div class="footer-column">
@@ -45,6 +45,9 @@
     </div>
 </footer>
 
+<link rel="stylesheet" href="./assets/css/ai-chat.css?v=2">
+<?php require __DIR__ . "/includes/ai-chat-widget.php"; ?>
+<script src="./assets/js/ai-chat.js?v=2" defer></script>
 <script src="./assets/js/main.js"></script>
 
 </body>

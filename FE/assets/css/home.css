@@ -631,4 +631,8 @@
     .product-price {
         font-size: 17px;
     }
-}
+}/* Hai lựa chọn mua / trao đổi luôn hiển thị khi tin có transaction_type=both. */
+.product-actions{flex-wrap:wrap}
+.product-actions>.product-secondary{flex:1 1 100%}
+.product-actions>form,.product-actions>.product-primary{flex:1 1 calc(50% - 6px);min-width:0}
+.product-actions>form>.product-primary{width:100%;white-space:normal}

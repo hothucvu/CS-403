@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/bao-helpers.php';
+require_once __DIR__ . '/transaction-events.php';
 $userId=bao_require_login();
 $checkoutError='';$checkoutItems=[];$checkoutTotal=0.0;$checkoutAddress='';
 try {
@@ -15,10 +16,12 @@ try {
             $conn->begin_transaction();
             try {
                 // Lock các mặt hàng khi checkout: 1 món đồ cũ chỉ bán một lần.
-                $s=$conn->prepare("SELECT DISTINCT p.id,p.title,p.price,p.user_id,p.status,p.moderation_status,p.transaction_type
+                $s=$conn->prepare("SELECT p.id,p.title,p.price,p.user_id,p.status,p.moderation_status,p.transaction_type
                       FROM carts c JOIN products p ON p.id=c.product_id
                       WHERE c.user_id=? ORDER BY p.id FOR UPDATE");
-                $s->bind_param('i',$userId);$s->execute();$items=$s->get_result()->fetch_all(MYSQLI_ASSOC);$s->close();
+                $s->bind_param('i',$userId);$s->execute();$rows=$s->get_result()->fetch_all(MYSQLI_ASSOC);$s->close();
+                $unique=[];foreach($rows as $item){$unique[(int)$item['id']]=$item;}
+                $items=array_values($unique);
                 if (!$items) throw new RuntimeException('Giỏ hàng đang trống.');
                 $sum=0.0;
                 foreach($items as $row) {
@@ -27,6 +30,11 @@ try {
                         !in_array($row['transaction_type'],['sell','both'],true)) {
                         throw new RuntimeException('Một sản phẩm không còn khả dụng. Hãy kiểm tra lại giỏ hàng.');
                     }
+                    // Sản phẩm đang trong giao dịch trao đổi được chấp nhận không thể bán song song.
+                    $pid=(int)$row['id'];
+                    $lock=$conn->prepare("SELECT id FROM barter_requests WHERE status IN ('accepted','review') AND (offered_product_id=? OR requested_product_id=?) LIMIT 1");
+                    $lock->bind_param('ii',$pid,$pid);$lock->execute();$busy=$lock->get_result()->fetch_assoc();$lock->close();
+                    if($busy)throw new RuntimeException('Một sản phẩm đang chờ trao đổi, chưa thể đặt mua.');
                     $sum+=(float)$row['price'];
                 }
                 $s=$conn->prepare("INSERT INTO orders(buyer_id,total_amount,shipping_address,payment_method,payment_status,order_status)
@@ -42,6 +50,14 @@ try {
                 }
                 $detail->close();$mark->close();
                 $s=$conn->prepare('DELETE FROM carts WHERE user_id=?');$s->bind_param('i',$userId);$s->execute();$s->close();
+                // Thông báo ngay khi có người mua hàng, trước khi commit giao dịch.
+                foreach($items as $row) {
+                    reuse_event($conn,(int)$row['user_id'],$userId,'new_order','Có người đặt mua sản phẩm',
+                        'Sản phẩm '.(string)$row['title'].' thuộc đơn #'.$orderId.'.',
+                        'layout.php?page=order-detail&id='.$orderId);
+                }
+                reuse_event($conn,$userId,null,'order_created','Đã đặt hàng thành công',
+                    'Đơn #'.$orderId.' đang chờ xử lý.', 'layout.php?page=order-detail&id='.$orderId);
                 $conn->commit();
                 bao_flash('success','Đặt hàng thành công. Đơn #'.$orderId.' đang chờ xác nhận COD.');
                 bao_redirect('order-detail',['id'=>$orderId]);

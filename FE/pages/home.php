@@ -127,9 +127,6 @@
   <?php if ($statusMessage !== ''): ?>
     <p class="home-notice <?php echo $isError ? 'home-error' : ''; ?>"><?php echo e($statusMessage); ?></p>
   <?php endif; ?>
-  </div>
-<script src="./assets/js/home.js"></script>
-</section>
   <!-- ===== DANH SÁCH SẢN PHẨM ===== -->
   <?php if ($productList): ?>
   <div class="product-grid">
@@ -163,17 +160,18 @@
             <a href="<?php echo $detailUrl; ?>" class="product-secondary">Chi tiết</a>
             <?php if ($isOwner): ?>
               <span class="product-owned">Tin của bạn</span>
-            <?php elseif (!$buyable): ?>
-              <a class="product-primary is-swap" href="layout.php?page=barter">Trao đổi</a>
-            <?php elseif (isset($_SESSION['user_id'])): ?>
-              <form method="post" action="layout.php?page=cart">
-                <input type="hidden" name="csrf_token" value="<?php echo e($_SESSION['csrf_token']); ?>">
-                <input type="hidden" name="cart_action" value="add">
-                <input type="hidden" name="product_id" value="<?php echo (int)$product['id']; ?>">
-                <button class="product-primary" type="submit">Thêm vào giỏ</button>
-              </form>
             <?php else: ?>
-              <a class="product-primary" href="layout.php?page=login">Đăng nhập để mua</a>
+              <?php if ($buyable): ?>
+                <?php if (isset($_SESSION['user_id'])): ?>
+                <form method="post" action="layout.php?page=cart">
+                  <input type="hidden" name="csrf_token" value="<?php echo e($_SESSION['csrf_token']); ?>">
+                  <input type="hidden" name="cart_action" value="add">
+                  <input type="hidden" name="product_id" value="<?php echo (int)$product['id']; ?>">
+                  <button class="product-primary" type="submit">🛒 Chọn mua</button>
+                </form>
+                <?php else: ?><a class="product-primary" href="layout.php?page=login">Đăng nhập để mua</a><?php endif; ?>
+              <?php endif; ?>
+              <?php if ($canSwap): ?><a class="product-primary is-swap" href="layout.php?page=barter&amp;requested=<?php echo (int)$product['id']; ?>">🔁 Trao đổi</a><?php endif; ?>
             <?php endif; ?>
           </div>
         </div>
@@ -189,5 +187,6 @@
   </nav>
   <?php endif; ?>
   <?php endif; ?>
+  </div><!-- /homeResults -->
 <script src="./assets/js/home.js"></script>
 </section>
