@@ -1,0 +1,402 @@
+/* =========================================================
+   ReUse – Khối danh sách (Đơn hàng, Ví điểm, Thông báo)
+   Phong cách tối giản: trắng, xanh rêu #14532d, điểm nhấn cam #ea580c
+   ========================================================= */
+
+.lc-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.lc-ico {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Bento grid ---------- */
+.lc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.lc-span-2 {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Card ---------- */
+.lc-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, .03), 0 1px 3px rgba(0, 0, 0, .03);
+}
+
+.lc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.lc-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.lc-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 10px;
+}
+
+.lc-icon--green { background: #ecfdf5; color: #14532d; }
+.lc-icon--orange { background: #fff7ed; color: #ea580c; }
+.lc-icon--teal { background: #f0fdfa; color: #0f766e; }
+
+.lc-count {
+    min-width: 24px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Mũi tên trượt ---------- */
+.lc-arrow {
+    display: inline-block;
+    transition: transform .2s ease;
+}
+
+.lc-row-link,
+.lc-empty-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.lc-row-link:hover .lc-arrow,
+.lc-empty-link:hover .lc-arrow {
+    transform: translateX(4px);
+}
+
+/* ---------- Empty state ---------- */
+.lc-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 32px 20px;
+    border: 1px dashed #d1d5db;
+    border-radius: 14px;
+    background: #f9fafb;
+    text-align: center;
+}
+
+.lc-empty-art {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    background: #fff;
+    color: #9ca3af;
+}
+
+.lc-empty-art .lc-ico {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.5;
+}
+
+.lc-empty-title {
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Bảng dữ liệu ---------- */
+.lc-table-wrap {
+    overflow-x: auto;
+}
+
+.lc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.lc-table thead th {
+    padding: 0 12px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    background: transparent;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.lc-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.lc-table tbody tr {
+    transition: background .2s ease;
+}
+
+.lc-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.lc-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.lc-table .is-num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.lc-table .is-end {
+    text-align: right;
+}
+
+.lc-id {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lc-id:hover {
+    color: var(--brand);
+}
+
+.lc-sub {
+    display: block;
+    margin-top: 2px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* ---------- Trạng thái dạng chấm ---------- */
+.lc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lc-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: #9ca3af;
+}
+
+.lc-status--pending::before,
+.lc-status--review::before { background: #ea580c; }
+.lc-status--shipping::before,
+.lc-status--accepted::before { background: #0d9488; }
+.lc-status--completed::before { background: #16a34a; }
+.lc-status--rejected::before { background: #dc2626; }
+.lc-status--cancelled::before { background: #9ca3af; }
+
+/* ---------- Nút nhỏ ---------- */
+.lc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.lc-btn:hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+}
+
+.lc-btn:active {
+    transform: scale(.97);
+}
+
+.lc-btn--soft {
+    border-color: #e5e7eb;
+    background: #fff;
+    color: #374151;
+}
+
+.lc-btn--soft:hover {
+    border-color: var(--brand);
+    background: #fff;
+    color: var(--brand);
+}
+
+/* ---------- Tin đăng nằm trong card ---------- */
+.lc-card .mp-listings { gap: 0; }
+
+.lc-card .mp-listing {
+    padding: 16px 8px;
+    border: 0;
+    border-bottom: 1px solid #f3f4f6;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.lc-card .mp-listing:last-child { border-bottom: 0; }
+.lc-card .mp-listing:hover { background: #f9fafb; box-shadow: none; }
+.lc-card .mp-listing > img { border-radius: 12px; }
+
+/* ---------- Ví điểm ---------- */
+.lc-balance {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.lc-balance-num {
+    color: var(--brand);
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.lc-balance-unit {
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.lc-note {
+    margin-top: 10px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.lc-delta { font-weight: 700; }
+.lc-delta--up { color: #15803d; }
+.lc-delta--down { color: #ea580c; }
+
+/* ---------- Thông báo ---------- */
+.lc-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background .2s ease;
+}
+
+.lc-notice:last-child { border-bottom: 0; }
+.lc-notice:hover { background: #f9fafb; }
+.lc-notice.is-unread { background: #f0fdf4; }
+.lc-notice.is-unread:hover { background: #dcfce7; }
+
+.lc-notice-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.lc-notice.is-unread .lc-notice-dot { background: #ea580c; }
+
+.lc-notice-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-notice-body strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.lc-notice-body p {
+    margin: 4px 0 6px;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.lc-notice-actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 10px;
+}
+
+.lc-notice-actions form { margin: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .lc-grid { grid-template-columns: 1fr; }
+    .lc-card { padding: 18px; }
+}
+
+@media (max-width: 600px) {
+    .lc-notice { flex-wrap: wrap; }
+    .lc-notice-actions { width: 100%; padding-left: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lc-arrow,
+    .lc-table tbody tr,
+    .lc-notice,
+    .lc-btn { transition: none; }
+}

@@ -65,3 +65,52 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+/* =========================================================
+   Subtle Pill Link – link điều hướng phụ ở góc trên bên phải
+   ========================================================= */
+.pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: var(--brand);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.pill-link:hover {
+    background: #dcfce7;
+    text-decoration: none;
+}
+
+.pill-link:active {
+    transform: scale(.97);
+}
+
+/* Mũi tên trượt 4px theo hướng nó chỉ */
+.pill-arrow {
+    display: inline-block;
+    transition: transform .2s ease;
+}
+
+.pill-link:hover .pill-arrow--next {
+    transform: translateX(4px);
+}
+
+.pill-link:hover .pill-arrow--prev {
+    transform: translateX(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pill-link,
+    .pill-arrow {
+        transition: none;
+    }
+}

@@ -9,8 +9,8 @@
             <p class="cart-kicker">MUA SẮM THÔNG MINH</p>
             <h1>Giỏ hàng của bạn</h1>
             <p class="cart-muted">Quản lý những món đồ muốn mua tại ReUse.</p>
-        </div>
-        <a class="cart-back" href="layout.php?page=home">← Tiếp tục mua sắm</a>
+        </div> 
+     <a class="pill-link" href="layout.php?page=home"><span class="pill-arrow pill-arrow--prev" aria-hidden="true">←</span> Tiếp tục mua sắm</a>
     </div>
 
     <?php if ($cartNotice !== ''): ?>
@@ -59,7 +59,6 @@
                 <div class="cart-summary-line cart-summary-total"><span>Tổng tiền</span><strong><?php echo number_format($cartTotal, 0, ',', '.'); ?> đ</strong></div>
                 <a class="cart-primary" href="layout.php?page=checkout">Tiến hành đặt hàng</a>
                 <p class="cart-muted">Đơn hàng demo, thanh toán COD khi nhận hàng.</p>
-                <a class="cart-back" href="layout.php?page=home">Tiếp tục mua sắm</a>
             </aside>
         </div>
     <?php endif; ?>

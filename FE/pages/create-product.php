@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="./assets/css/marketplace.css">
 <section class="mp-page">
-  <div class="mp-heading"><div><p class="mp-eyebrow">ĐỒ CŨ CÓ GIÁ TRỊ MỚI</p><h1><?php echo $editingId > 0 ? 'Chỉnh sửa tin đăng' : 'Đăng bán sản phẩm'; ?></h1><p>Đăng món đồ đã qua sử dụng, chọn bán hoặc trao đổi với cộng đồng ReUse.</p></div><a class="mp-link" href="layout.php?page=my-orders&amp;filter=listings">Đơn hàng →</a></div>
+  <div class="mp-heading"><div><p class="mp-eyebrow">ĐỒ CŨ CÓ GIÁ TRỊ MỚI</p><h1><?php echo $editingId > 0 ? 'Chỉnh sửa tin đăng' : 'Đăng bán sản phẩm'; ?></h1><p>Đăng món đồ đã qua sử dụng, chọn bán hoặc trao đổi với cộng đồng ReUse.</p></div><a class="pill-link" href="layout.php?page=my-orders&amp;filter=listings">Đơn hàng <span class="pill-arrow pill-arrow--next" aria-hidden="true">→</span></a></div>
   <?php if ($listingError !== ''): ?><p class="mp-alert mp-error" role="alert"><?php echo e($listingError); ?></p><?php endif; ?>
   <?php if (!$listingCategories): ?><div class="mp-panel">Chưa có danh mục trong bảng <code>categories</code>. Hãy thêm danh mục trong MySQL trước khi đăng bán.</div>
   <?php elseif ($editingId === 0 || ($editProduct && in_array($editProduct['status'], ['active', 'hidden'], true))): ?>
