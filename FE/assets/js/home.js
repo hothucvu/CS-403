@@ -1,5 +1,6 @@
 /* =========================================================
    ReUse – Lọc sản phẩm ở trang chủ bằng JSON API (không tải lại trang)
+   Chuỗi chữ lấy từ data-i18n (do PHP truyền), nên đổi ngôn ngữ là tự đổi.
    ========================================================= */
 (function () {
     "use strict";
@@ -16,9 +17,19 @@
     var PAGE_SIZE = 12;
     var DEBOUNCE_MS = 400;
 
+    var i18n = {};
+    try {
+        i18n = JSON.parse(section.dataset.i18n || "{}");
+    } catch (e) {
+        i18n = {};
+    }
+    function t(key, fallback) {
+        return i18n[key] || fallback;
+    }
+
     var csrfToken = section.dataset.csrf || "";
     var currentUserId = Number(section.dataset.userId || 0);
-    var money = new Intl.NumberFormat("vi-VN");
+    var money = new Intl.NumberFormat(section.dataset.locale || "vi-VN");
     var timer = null;
     var controller = null;
 
@@ -99,7 +110,7 @@
             input.value = pair[1];
             cartForm.appendChild(input);
         });
-        var button = el("button", "product-primary", "Thêm vào giỏ");
+        var button = el("button", "product-primary", t("add_cart", "Thêm vào giỏ"));
         button.type = "submit";
         cartForm.appendChild(button);
         return cartForm;
@@ -107,17 +118,16 @@
 
     function renderActions(item, detailUrl, buyable, isOwner) {
         var box = el("div", "product-actions");
-        box.appendChild(link("product-secondary", detailUrl, "Chi tiết"));
+        box.appendChild(link("product-secondary", detailUrl, t("detail", "Chi tiết")));
+
         if (isOwner) {
-            box.appendChild(el("span", "product-owned", "Tin của bạn"));
+            box.appendChild(el("span", "product-owned", t("yours", "Tin của bạn")));
+        } else if (!buyable) {
+            box.appendChild(link("product-primary is-swap", "layout.php?page=barter", t("swap", "Trao đổi")));
+        } else if (currentUserId > 0) {
+            box.appendChild(renderCartForm(item.id));
         } else {
-            if (buyable) {
-                if (currentUserId > 0) box.appendChild(renderCartForm(item.id));
-                else box.appendChild(link("product-primary", "layout.php?page=login", "Đăng nhập để mua"));
-            }
-            if (item.transaction_type === "barter" || item.transaction_type === "both") {
-                box.appendChild(link("product-primary is-swap", "layout.php?page=barter&requested=" + encodeURIComponent(item.id), "🔁 Trao đổi"));
-            }
+            box.appendChild(link("product-primary", "layout.php?page=login", t("login_to_buy", "Đăng nhập để mua")));
         }
         return box;
     }
@@ -140,10 +150,14 @@
 
         var badges = el("div", "product-badges");
         var typeBadges = el("div", "product-badges-type");
-        if (buyable) { typeBadges.appendChild(el("span", "badge badge-sell", "Bán")); }
-        if (canSwap) { typeBadges.appendChild(el("span", "badge badge-swap", "Trao đổi")); }
+        if (buyable) { typeBadges.appendChild(el("span", "badge badge-sell", t("badge_sell", "Bán"))); }
+        if (canSwap) { typeBadges.appendChild(el("span", "badge badge-swap", t("badge_swap", "Trao đổi"))); }
         badges.appendChild(typeBadges);
-        badges.appendChild(el("span", "badge badge-condition", Number(item.condition_percent) + "% mới"));
+        badges.appendChild(el(
+            "span",
+            "badge badge-condition",
+            t("condition", "{n}% mới").replace("{n}", String(Number(item.condition_percent)))
+        ));
 
         imageLink.appendChild(img);
         imageLink.appendChild(badges);
@@ -156,7 +170,7 @@
         title.appendChild(link("", detailUrl, item.title));
         body.appendChild(title);
 
-        body.appendChild(el("p", "product-price", money.format(Number(item.price)) + " đ"));
+        body.appendChild(el("p", "product-price", money.format(Number(item.price)) + " " + t("currency", "đ")));
         body.appendChild(el("p", "product-desc", truncate(item.description, 110)));
         body.appendChild(renderActions(item, detailUrl, buyable, isOwner));
 
@@ -175,10 +189,16 @@
             return a;
         }
         var nav = el("nav", "home-pagination");
-        nav.setAttribute("aria-label", "Chuyển trang");
-        if (pagination.page > 1) { nav.appendChild(pageLink("← Trước", pagination.page - 1)); }
-        nav.appendChild(el("span", "", "Trang " + pagination.page + " / " + pagination.pages));
-        if (pagination.page < pagination.pages) { nav.appendChild(pageLink("Sau →", pagination.page + 1)); }
+        nav.setAttribute("aria-label", t("page_nav", "Chuyển trang"));
+        if (pagination.page > 1) { nav.appendChild(pageLink(t("prev", "← Trước"), pagination.page - 1)); }
+        nav.appendChild(el(
+            "span",
+            "",
+            t("page", "Trang {p} / {t}")
+                .replace("{p}", String(pagination.page))
+                .replace("{t}", String(pagination.pages))
+        ));
+        if (pagination.page < pagination.pages) { nav.appendChild(pageLink(t("next", "Sau →"), pagination.page + 1)); }
         return nav;
     }
 
@@ -189,7 +209,7 @@
     function updateCounts(total) {
         var count = document.getElementById("homeCount");
         var stat = document.getElementById("homeStatTotal");
-        if (count) { count.textContent = total + " món đồ phù hợp"; }
+        if (count) { count.textContent = t("count", "{n} món đồ phù hợp").replace("{n}", String(total)); }
         if (stat) { stat.textContent = String(total); }
     }
 
@@ -199,7 +219,7 @@
 
         results.replaceChildren();
         if (!items.length) {
-            results.appendChild(notice("Không tìm thấy sản phẩm phù hợp. Hãy thử bộ lọc khác.", false));
+            results.appendChild(notice(t("empty", "Không tìm thấy sản phẩm phù hợp. Hãy thử bộ lọc khác."), false));
         } else {
             var grid = el("div", "product-grid");
             items.forEach(function (item) { grid.appendChild(renderCard(item)); });
@@ -239,7 +259,7 @@
             })
             .then(function (result) {
                 if (!result.ok) {
-                    throw new Error(result.payload.error || "Không thể tải danh sách sản phẩm.");
+                    throw new Error(result.payload.error || t("load_error", "Không thể tải sản phẩm."));
                 }
                 renderResults(result.payload, filters);
                 history.replaceState(null, "", buildPageUrl(filters));
@@ -249,7 +269,7 @@
                 if (error.name === "AbortError") {
                     return; // đã có yêu cầu mới thay thế
                 }
-                results.replaceChildren(notice(error.message || "Không thể tải sản phẩm.", true));
+                results.replaceChildren(notice(error.message || t("load_error", "Không thể tải sản phẩm."), true));
                 finishLoading();
             });
     }

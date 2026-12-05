@@ -6,33 +6,27 @@
 
         <div class="footer-column footer-about">
             <a href="layout.php?page=home" class="footer-logo">Re<span>Use</span></a>
-
-            <p>
-                ReUse là nền tảng trao đổi và mua bán đồ cũ,
-                giúp kết nối người mua và người bán,
-                góp phần xây dựng lối sống tiết kiệm và thân thiện với môi trường.
-            </p>
+            <p><?php _e('footer.about'); ?></p>
         </div>
 
         <div class="footer-column">
-            <h3>Khám phá</h3>
-            <a href="layout.php?page=home">Trang chủ</a>
-            <a href="layout.php?page=home">Sản phẩm</a>
-            <a href="layout.php?page=create-product">Đăng bán sản phẩm</a>
-            <a href="layout.php?page=my-orders&amp;filter=listings">Tin đăng của tôi</a>
+            <h3><?php _e('footer.explore'); ?></h3>
+            <a href="layout.php?page=home"><?php _e('nav.home'); ?></a>
+            <a href="layout.php?page=create-product"><?php _e('footer.sell'); ?></a>
+            <a href="layout.php?page=my-orders&amp;filter=listings"><?php _e('footer.my_listings'); ?></a>
         </div>
 
         <div class="footer-column">
-            <h3>Hỗ trợ</h3>
-            <a href="layout.php?page=help">Hướng dẫn mua hàng</a>
-            <a href="layout.php?page=help">Hướng dẫn bán hàng</a>
-            <a href="layout.php?page=help">Chính sách bảo mật</a>
+            <h3><?php _e('footer.support'); ?></h3>
+            <a href="layout.php?page=help"><?php _e('footer.buy_guide'); ?></a>
+            <a href="layout.php?page=help"><?php _e('footer.sell_guide'); ?></a>
+            <a href="layout.php?page=help"><?php _e('footer.privacy'); ?></a>
         </div>
 
         <div class="footer-column">
-            <h3>Liên hệ</h3>
-            <p>Email: support@reuse.vn</p>
-            <p>Website: ReUse</p>
+            <h3><?php _e('footer.contact'); ?></h3>
+            <p><?php _e('footer.email'); ?></p>
+            <p><?php _e('footer.website'); ?></p>
         </div>
 
     </div>
@@ -40,8 +34,8 @@
     <hr class="footer-divider">
 
     <div class="footer-bottom">
-        <p>© 2026 ReUse. All rights reserved.</p>
-        <p>Mua bán thông minh - Sống xanh mỗi ngày.</p>
+        <p><?php _e('footer.copyright'); ?></p>
+        <p><?php _e('footer.slogan'); ?></p>
     </div>
 </footer>
 

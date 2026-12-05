@@ -1,16 +1,17 @@
 <?php
 // $cartItems, $cartTotal, $cartNotice and $cartError are provided by
 // BE/cart-data.php, loaded before the header in FE/layout.php.
+$currency = __('common.currency');
 ?>
 <link rel="stylesheet" href="./assets/css/cart.css">
 <section class="cart-page">
     <div class="cart-top">
         <div>
-            <p class="cart-kicker">MUA SẮM THÔNG MINH</p>
-            <h1>Giỏ hàng của bạn</h1>
-            <p class="cart-muted">Quản lý những món đồ muốn mua tại ReUse.</p>
-        </div> 
-     <a class="pill-link" href="layout.php?page=home"><span class="pill-arrow pill-arrow--prev" aria-hidden="true">←</span> Tiếp tục mua sắm</a>
+            <p class="cart-kicker"><?php _e('cart.kicker'); ?></p>
+            <h1><?php _e('cart.title'); ?></h1>
+            <p class="cart-muted"><?php _e('cart.subtitle'); ?></p>
+        </div>
+        <a class="pill-link" href="layout.php?page=home"><span class="pill-arrow pill-arrow--prev" aria-hidden="true">←</span> <?php _e('cart.continue'); ?></a>
     </div>
 
     <?php if ($cartNotice !== ''): ?>
@@ -23,9 +24,9 @@
     <?php if (empty($cartItems)): ?>
         <div class="cart-empty">
             <div class="cart-empty-icon" aria-hidden="true">🛒</div>
-            <h2>Giỏ hàng đang trống</h2>
-            <p>Hãy chọn sản phẩm ở trang chủ để thêm vào giỏ hàng.</p>
-            <a class="cart-primary" href="layout.php?page=home">Xem sản phẩm</a>
+            <h2><?php _e('cart.empty_title'); ?></h2>
+            <p><?php _e('cart.empty_text'); ?></p>
+            <a class="cart-primary" href="layout.php?page=home"><?php _e('cart.view_products'); ?></a>
         </div>
     <?php else: ?>
         <div class="cart-layout">
@@ -41,24 +42,24 @@
                         </div>
                         <div class="cart-item-details">
                             <h2><?php echo e($item['title']); ?></h2>
-                            <p class="cart-price"><?php echo number_format((float) $item['price'], 0, ',', '.'); ?> đ</p>
-                            <p class="cart-muted">Số lượng: 1</p>
+                            <p class="cart-price"><?php echo number_format((float) $item['price'], 0, ',', '.'); ?> <?php echo e($currency); ?></p>
+                            <p class="cart-muted"><?php _e('cart.quantity', ['n' => 1]); ?></p>
                         </div>
                         <form method="post" action="layout.php?page=cart" class="cart-remove-form">
                             <input type="hidden" name="csrf_token" value="<?php echo e($_SESSION['csrf_token']); ?>">
                             <input type="hidden" name="cart_action" value="remove">
                             <input type="hidden" name="product_id" value="<?php echo (int) $item['product_id']; ?>">
-                            <button type="submit" class="cart-remove">Xóa</button>
+                            <button type="submit" class="cart-remove"><?php _e('cart.remove'); ?></button>
                         </form>
                     </article>
                 <?php endforeach; ?>
             </div>
             <aside class="cart-summary">
-                <h2>Tổng kết giỏ hàng</h2>
-                <div class="cart-summary-line"><span>Số sản phẩm</span><strong><?php echo count($cartItems); ?></strong></div>
-                <div class="cart-summary-line cart-summary-total"><span>Tổng tiền</span><strong><?php echo number_format($cartTotal, 0, ',', '.'); ?> đ</strong></div>
-                <a class="cart-primary" href="layout.php?page=checkout">Tiến hành đặt hàng</a>
-                <p class="cart-muted">Đơn hàng demo, thanh toán COD khi nhận hàng.</p>
+                <h2><?php _e('cart.summary'); ?></h2>
+                <div class="cart-summary-line"><span><?php _e('cart.item_count'); ?></span><strong><?php echo count($cartItems); ?></strong></div>
+                <div class="cart-summary-line cart-summary-total"><span><?php _e('cart.total'); ?></span><strong><?php echo number_format($cartTotal, 0, ',', '.'); ?> <?php echo e($currency); ?></strong></div>
+                <a class="cart-primary" href="layout.php?page=checkout"><?php _e('cart.checkout'); ?></a>
+                <p class="cart-muted"><?php _e('cart.demo_note'); ?></p>
             </aside>
         </div>
     <?php endif; ?>

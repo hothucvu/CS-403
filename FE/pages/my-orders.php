@@ -1,22 +1,30 @@
 <?php
 $flash=bao_pull_flash();
-$orderStatusText=['pending'=>'Chờ xử lý','shipping'=>'Đang giao','completed'=>'Hoàn tất','cancelled'=>'Đã hủy'];
-$tradeStatusText=['pending'=>'Chờ phản hồi','accepted'=>'Hai bên xác nhận','review'=>'Chờ Admin duyệt','rejected'=>'Đã từ chối','completed'=>'Đã trao đổi'];
-$paymentText=['pending'=>'Chờ thanh toán','paid'=>'Đã thanh toán'];
-$filters=['all'=>'Tất cả','buy'=>'Đơn mua','sell'=>'Đơn bán','barter'=>'Trao đổi','listings'=>'Tin đăng của tôi'];
+$translate=static function(string $prefix,array $keys):array{
+    $map=[];
+    foreach($keys as $key)$map[$key]=__($prefix.$key);
+    return $map;
+};
+$orderStatusText=$translate('orders.st_',['pending','shipping','completed','cancelled']);
+$tradeStatusText=$translate('orders.tr_',['pending','accepted','review','rejected','completed']);
+$paymentText=$translate('orders.pay_',['pending','paid']);
+$listingStatusText=$translate('listing.st_',['active','hidden','sold','bartered']);
+$moderationText=$translate('listing.mod_',['pending','approved','rejected']);
+$filters=['all'=>__('orders.tab_all'),'buy'=>__('orders.tab_buy'),'sell'=>__('orders.tab_sell'),'barter'=>__('orders.tab_barter'),'listings'=>__('orders.tab_listings')];
 $tabCounts=['buy'=>count($orderList),'sell'=>count($saleOrders),'barter'=>count($tradeOrders),'listings'=>count($listingRows)];
 $spanFull=$selectedOrdersFilter!=='all'?' lc-span-2':'';
 $fmtDate=static fn($value):string=>date('d/m/Y H:i',strtotime((string)$value));
+$money=static fn(float $value):string=>reuse_number($value).' '.__('common.currency');
 ?>
 <link rel="stylesheet" href="./assets/css/bao.css"><link rel="stylesheet" href="./assets/css/marketplace.css"><link rel="stylesheet" href="./assets/css/orders.css"><link rel="stylesheet" href="./assets/css/list-cards.css">
 <section class="bao-page">
 <?php include __DIR__ . '/../includes/list-icons.php'; ?>
-<div class="bao-page-heading"><div><p class="bao-eyebrow">REUSE / TÀI KHOẢN</p><h1>Đơn hàng</h1>
-<p>Quản lý đơn đã mua, đã bán, trao đổi và tin đăng của chính bạn.</p></div><a class="bao-link" href="layout.php?page=create-product">+ Đăng sản phẩm</a></div>
+<div class="bao-page-heading"><div><p class="bao-eyebrow"><?php _e('account.eyebrow'); ?></p><h1><?php _e('orders.title'); ?></h1>
+<p><?php _e('orders.subtitle'); ?></p></div><a class="bao-link" href="layout.php?page=create-product"><?php _e('orders.post_link'); ?></a></div>
 <?php if($flash):?><p class="bao-alert"><?=e($flash['message'])?></p><?php endif;?>
 <?php if($orderError):?><p class="bao-alert bao-error"><?=e($orderError)?></p><?php endif;?>
 
-<nav class="reuse-order-filters" aria-label="Lọc đơn hàng">
+<nav class="reuse-order-filters" aria-label="<?=e(__('orders.filter_label'))?>">
 <?php foreach($filters as $key=>$value): $isCurrent=$selectedOrdersFilter===$key; ?>
 <a href="layout.php?page=my-orders&amp;filter=<?=e($key)?>" class="order-tab<?=$isCurrent?' is-active':''?>"<?=$isCurrent?' aria-current="page"':''?>><?=e($value)?><?php if($isCurrent&&isset($tabCounts[$key])):?><span class="order-tab-count"><?=(int)$tabCounts[$key]?></span><?php endif;?></a>
 <?php endforeach;?></nav>
@@ -27,24 +35,24 @@ $fmtDate=static fn($value):string=>date('d/m/Y H:i',strtotime((string)$value));
 <section class="lc-card<?=$spanFull?>" aria-labelledby="lc-buy-title">
   <header class="lc-head">
     <span class="lc-icon lc-icon--green"><svg class="lc-ico" aria-hidden="true"><use href="#lc-bag"/></svg></span>
-    <h2 id="lc-buy-title">Đơn tôi đã mua</h2><span class="lc-count"><?=count($orderList)?></span>
+    <h2 id="lc-buy-title"><?php _e('orders.buy_title'); ?></h2><span class="lc-count"><?=count($orderList)?></span>
   </header>
   <?php if(!$orderList):?>
   <div class="lc-empty">
     <span class="lc-empty-art"><svg class="lc-ico" aria-hidden="true"><use href="#lc-bag"/></svg></span>
-    <p class="lc-empty-title">Chưa có hoạt động mua sắm nào</p>
-    <a class="lc-empty-link" href="layout.php?page=home">Dạo một vòng chợ đồ cũ <span class="lc-arrow" aria-hidden="true">→</span></a>
+    <p class="lc-empty-title"><?php _e('orders.buy_empty'); ?></p>
+    <a class="lc-empty-link" href="layout.php?page=home"><?php _e('orders.buy_empty_link'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a>
   </div>
   <?php else:?>
   <div class="lc-table-wrap"><table class="lc-table">
-    <thead><tr><th scope="col">Đơn hàng</th><th scope="col" class="is-num">Tổng tiền</th><th scope="col">Trạng thái</th><th scope="col"><span class="visually-hidden">Thao tác</span></th></tr></thead>
+    <thead><tr><th scope="col"><?php _e('orders.col_order'); ?></th><th scope="col" class="is-num"><?php _e('orders.col_total'); ?></th><th scope="col"><?php _e('orders.col_status'); ?></th><th scope="col"><span class="visually-hidden"><?php _e('orders.col_actions'); ?></span></th></tr></thead>
     <tbody>
     <?php foreach($orderList as $row):?>
     <tr>
       <td><a class="lc-id" href="layout.php?page=order-detail&amp;id=<?=(int)$row['id']?>">#<?=(int)$row['id']?></a><span class="lc-sub"><?=e($fmtDate($row['created_at']))?></span></td>
-      <td class="is-num"><?=bao_money((float)$row['total_amount'])?></td>
+      <td class="is-num"><?=e($money((float)$row['total_amount']))?></td>
       <td><span class="lc-status lc-status--<?=e($row['order_status'])?>"><?=e($orderStatusText[$row['order_status']]??$row['order_status'])?></span><span class="lc-sub"><?=e($paymentText[$row['payment_status']]??$row['payment_status'])?> · <?=e($row['payment_method'])?></span></td>
-      <td class="is-end"><a class="lc-row-link" href="layout.php?page=order-detail&amp;id=<?=(int)$row['id']?>">Chi tiết <span class="lc-arrow" aria-hidden="true">→</span></a></td>
+      <td class="is-end"><a class="lc-row-link" href="layout.php?page=order-detail&amp;id=<?=(int)$row['id']?>"><?php _e('orders.link_detail'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a></td>
     </tr>
     <?php endforeach;?>
     </tbody></table></div>
@@ -56,24 +64,24 @@ $fmtDate=static fn($value):string=>date('d/m/Y H:i',strtotime((string)$value));
 <section class="lc-card<?=$spanFull?>" aria-labelledby="lc-sell-title">
   <header class="lc-head">
     <span class="lc-icon lc-icon--orange"><svg class="lc-ico" aria-hidden="true"><use href="#lc-tag"/></svg></span>
-    <h2 id="lc-sell-title">Đơn tôi đã bán</h2><span class="lc-count"><?=count($saleOrders)?></span>
+    <h2 id="lc-sell-title"><?php _e('orders.sell_title'); ?></h2><span class="lc-count"><?=count($saleOrders)?></span>
   </header>
   <?php if(!$saleOrders):?>
   <div class="lc-empty">
     <span class="lc-empty-art"><svg class="lc-ico" aria-hidden="true"><use href="#lc-tag"/></svg></span>
-    <p class="lc-empty-title">Chưa có đơn bán nào</p>
-    <a class="lc-empty-link" href="layout.php?page=create-product">Đăng sản phẩm đầu tiên <span class="lc-arrow" aria-hidden="true">→</span></a>
+    <p class="lc-empty-title"><?php _e('orders.sell_empty'); ?></p>
+    <a class="lc-empty-link" href="layout.php?page=create-product"><?php _e('orders.sell_empty_link'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a>
   </div>
   <?php else:?>
   <div class="lc-table-wrap"><table class="lc-table">
-    <thead><tr><th scope="col">Đơn hàng</th><th scope="col" class="is-num">Giá trị phần bán</th><th scope="col">Trạng thái</th><th scope="col"><span class="visually-hidden">Thao tác</span></th></tr></thead>
+    <thead><tr><th scope="col"><?php _e('orders.col_order'); ?></th><th scope="col" class="is-num"><?php _e('orders.col_sell_value'); ?></th><th scope="col"><?php _e('orders.col_status'); ?></th><th scope="col"><span class="visually-hidden"><?php _e('orders.col_actions'); ?></span></th></tr></thead>
     <tbody>
     <?php foreach($saleOrders as $row):?>
     <tr>
       <td><a class="lc-id" href="layout.php?page=order-detail&amp;id=<?=(int)$row['id']?>">#<?=(int)$row['id']?></a><span class="lc-sub"><?=e($row['buyer'])?> · <?=e($fmtDate($row['created_at']))?></span></td>
-      <td class="is-num"><?=bao_money((float)$row['seller_total'])?><span class="lc-sub"><?=(int)$row['item_count']?> sản phẩm</span></td>
+      <td class="is-num"><?=e($money((float)$row['seller_total']))?><span class="lc-sub"><?php _e('orders.items_n',['n'=>(int)$row['item_count']]); ?></span></td>
       <td><span class="lc-status lc-status--<?=e($row['order_status'])?>"><?=e($orderStatusText[$row['order_status']]??$row['order_status'])?></span><span class="lc-sub"><?=e($paymentText[$row['payment_status']]??$row['payment_status'])?></span></td>
-      <td class="is-end"><a class="lc-row-link" href="layout.php?page=order-detail&amp;id=<?=(int)$row['id']?>">Chi tiết <span class="lc-arrow" aria-hidden="true">→</span></a></td>
+      <td class="is-end"><a class="lc-row-link" href="layout.php?page=order-detail&amp;id=<?=(int)$row['id']?>"><?php _e('orders.link_detail'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a></td>
     </tr>
     <?php endforeach;?>
     </tbody></table></div>
@@ -85,24 +93,24 @@ $fmtDate=static fn($value):string=>date('d/m/Y H:i',strtotime((string)$value));
 <section class="lc-card lc-span-2" aria-labelledby="lc-barter-title">
   <header class="lc-head">
     <span class="lc-icon lc-icon--teal"><svg class="lc-ico" aria-hidden="true"><use href="#lc-swap"/></svg></span>
-    <h2 id="lc-barter-title">Giao dịch trao đổi</h2><span class="lc-count"><?=count($tradeOrders)?></span>
+    <h2 id="lc-barter-title"><?php _e('orders.barter_title'); ?></h2><span class="lc-count"><?=count($tradeOrders)?></span>
   </header>
   <?php if(!$tradeOrders):?>
   <div class="lc-empty">
     <span class="lc-empty-art"><svg class="lc-ico" aria-hidden="true"><use href="#lc-swap"/></svg></span>
-    <p class="lc-empty-title">Chưa có giao dịch trao đổi nào</p>
-    <a class="lc-empty-link" href="layout.php?page=barter">Khám phá món đồ để trao đổi <span class="lc-arrow" aria-hidden="true">→</span></a>
+    <p class="lc-empty-title"><?php _e('orders.barter_empty'); ?></p>
+    <a class="lc-empty-link" href="layout.php?page=barter"><?php _e('orders.barter_empty_link'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a>
   </div>
   <?php else:?>
   <div class="lc-table-wrap"><table class="lc-table">
-    <thead><tr><th scope="col">Yêu cầu</th><th scope="col">Hai sản phẩm</th><th scope="col">Trạng thái</th><th scope="col"><span class="visually-hidden">Thao tác</span></th></tr></thead>
+    <thead><tr><th scope="col"><?php _e('orders.col_request'); ?></th><th scope="col"><?php _e('orders.col_items'); ?></th><th scope="col"><?php _e('orders.col_status'); ?></th><th scope="col"><span class="visually-hidden"><?php _e('orders.col_actions'); ?></span></th></tr></thead>
     <tbody>
     <?php foreach($tradeOrders as $row):?>
     <tr>
       <td><a class="lc-id" href="layout.php?page=barter-detail&amp;id=<?=(int)$row['id']?>">#<?=(int)$row['id']?></a><span class="lc-sub"><?=e($fmtDate($row['created_at']))?></span></td>
       <td><?=e($row['offered_title'])?> ↔ <?=e($row['requested_title'])?><span class="lc-sub"><?=e($row['sender_name'])?> → <?=e($row['receiver_name'])?></span></td>
       <td><span class="lc-status lc-status--<?=e($row['status'])?>"><?=e($tradeStatusText[$row['status']]??$row['status'])?></span></td>
-      <td class="is-end"><a class="lc-row-link" href="layout.php?page=barter-detail&amp;id=<?=(int)$row['id']?>">Chi tiết / Chat <span class="lc-arrow" aria-hidden="true">→</span></a></td>
+      <td class="is-end"><a class="lc-row-link" href="layout.php?page=barter-detail&amp;id=<?=(int)$row['id']?>"><?php _e('orders.link_detail_chat'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a></td>
     </tr>
     <?php endforeach;?>
     </tbody></table></div>
@@ -121,34 +129,39 @@ $fmtDate=static fn($value):string=>date('d/m/Y H:i',strtotime((string)$value));
   </svg>
   <header class="lc-head">
     <span class="lc-icon lc-icon--green"><svg class="lc-ico" aria-hidden="true"><use href="#lc-box"/></svg></span>
-    <h2 id="lc-listing-title">Tin đăng của tôi</h2><span class="lc-count"><?=count($listingRows)?></span>
+    <h2 id="lc-listing-title"><?php _e('orders.listings_title'); ?></h2><span class="lc-count"><?=count($listingRows)?></span>
   </header>
   <?php if(!$listingRows):?>
   <div class="lc-empty">
     <span class="lc-empty-art"><svg class="lc-ico" aria-hidden="true"><use href="#lc-box"/></svg></span>
-    <p class="lc-empty-title">Bạn chưa có tin đăng nào</p>
-    <a class="lc-empty-link" href="layout.php?page=create-product">Đăng sản phẩm đầu tiên <span class="lc-arrow" aria-hidden="true">→</span></a>
+    <p class="lc-empty-title"><?php _e('orders.listings_empty'); ?></p>
+    <a class="lc-empty-link" href="layout.php?page=create-product"><?php _e('orders.sell_empty_link'); ?> <span class="lc-arrow" aria-hidden="true">→</span></a>
   </div>
   <?php else:?>
   <div class="mp-listings">
   <?php foreach($listingRows as $item):?>
   <?php $isActive=$item['status']==='active';$canManage=in_array($item['status'],['active','hidden'],true);?>
   <article class="mp-listing"><img src="<?=e(bao_image_src((string)$item['image_url']))?>" alt="<?=e($item['title'])?>">
-  <div class="mp-listing-info"><h2><?=e($item['title'])?></h2><strong><?=bao_money((float)$item['price'])?></strong><p class="mp-hint">Đăng: <?=e($item['created_at'])?> · <?=e($item['moderation_status'])?> · <?=e($item['status'])?></p></div>
+  <div class="mp-listing-info"><h2><?=e($item['title'])?></h2><strong><?=e($money((float)$item['price']))?></strong>
+    <p class="mp-hint"><?=e(__('orders.posted_meta',[
+        'date'=>$fmtDate($item['created_at']),
+        'mod'=>$moderationText[$item['moderation_status']]??$item['moderation_status'],
+        'status'=>$listingStatusText[$item['status']]??$item['status'],
+    ]))?></p></div>
   <div class="mp-actions">
-    <a class="act-btn act-detail" href="layout.php?page=product-detail&amp;id=<?=(int)$item['id']?>"><svg class="act-ico" aria-hidden="true"><use href="#act-detail"/></svg>Chi tiết</a>
+    <a class="act-btn act-detail" href="layout.php?page=product-detail&amp;id=<?=(int)$item['id']?>"><svg class="act-ico" aria-hidden="true"><use href="#act-detail"/></svg><?php _e('orders.link_detail'); ?></a>
     <?php if($canManage):?>
-    <a class="act-btn act-edit" href="layout.php?page=create-product&amp;id=<?=(int)$item['id']?>"><svg class="act-ico" aria-hidden="true"><use href="#act-edit"/></svg>Sửa</a>
+    <a class="act-btn act-edit" href="layout.php?page=create-product&amp;id=<?=(int)$item['id']?>"><svg class="act-ico" aria-hidden="true"><use href="#act-edit"/></svg><?php _e('orders.btn_edit'); ?></a>
     <form action="layout.php?page=my-products" method="post">
       <input type="hidden" name="csrf_token" value="<?=e($_SESSION['csrf_token'])?>">
       <input type="hidden" name="product_id" value="<?=(int)$item['id']?>">
-      <button class="act-btn act-hide" name="listing_action" value="<?=$isActive?'hide':'activate'?>" type="submit"><svg class="act-ico" aria-hidden="true"><use href="#<?=$isActive?'act-eye-off':'act-eye'?>"/></svg><?=$isActive?'Ẩn':'Hiện'?></button>
+      <button class="act-btn act-hide" name="listing_action" value="<?=$isActive?'hide':'activate'?>" type="submit"><svg class="act-ico" aria-hidden="true"><use href="#<?=$isActive?'act-eye-off':'act-eye'?>"/></svg><?php _e($isActive?'orders.btn_hide':'orders.btn_show'); ?></button>
     </form>
     <?php if(!(int)$item['has_history']):?>
-    <form action="layout.php?page=my-products" method="post" onsubmit="return confirm('Xóa vĩnh viễn tin đăng này?')">
+    <form action="layout.php?page=my-products" method="post" onsubmit="return confirm(<?=e(json_encode(__('orders.confirm_delete')))?>)">
       <input type="hidden" name="csrf_token" value="<?=e($_SESSION['csrf_token'])?>">
       <input type="hidden" name="product_id" value="<?=(int)$item['id']?>">
-      <button class="act-btn act-delete" type="submit" name="listing_action" value="delete"><svg class="act-ico" aria-hidden="true"><use href="#act-trash"/></svg>Xóa</button>
+      <button class="act-btn act-delete" type="submit" name="listing_action" value="delete"><svg class="act-ico" aria-hidden="true"><use href="#act-trash"/></svg><?php _e('orders.btn_delete'); ?></button>
     </form>
     <?php endif;?>
     <?php endif;?>

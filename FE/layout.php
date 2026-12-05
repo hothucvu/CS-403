@@ -2,6 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/i18n.php';
 
 $requestedPage = preg_replace('/[^a-z0-9-]/', '', strtolower(trim((string)($_GET['page'] ?? 'home'))));
 $routes = [

@@ -1,53 +1,88 @@
 /* =========================================================
-   ReUse – Dropdown "Tài khoản" trên header
+   ReUse – Dropdown trên header (Ngôn ngữ, Tài khoản)
    ========================================================= */
 (function () {
     "use strict";
 
-    var dropdown = document.querySelector("[data-nav-dropdown]");
-    if (!dropdown) {
-        return;
-    }
-    var toggle = dropdown.querySelector("[data-nav-toggle]");
-    var menu = dropdown.querySelector("[data-nav-menu]");
-    if (!toggle || !menu) {
+    var dropdowns = Array.prototype.slice.call(document.querySelectorAll("[data-nav-dropdown]"));
+    if (!dropdowns.length) {
         return;
     }
 
-    function isOpen() {
-        return !menu.hidden;
+    function parts(dropdown) {
+        return {
+            toggle: dropdown.querySelector("[data-nav-toggle]"),
+            menu: dropdown.querySelector("[data-nav-menu]")
+        };
     }
 
-    function setOpen(open) {
-        menu.hidden = !open;
-        toggle.setAttribute("aria-expanded", String(open));
+    function setOpen(dropdown, open) {
+        var p = parts(dropdown);
+        if (!p.toggle || !p.menu) {
+            return;
+        }
+        p.menu.hidden = !open;
+        p.toggle.setAttribute("aria-expanded", String(open));
         dropdown.classList.toggle("is-open", open);
     }
 
-    // Bấm nút: mở / đóng (dùng được cả chuột lẫn cảm ứng).
-    toggle.addEventListener("click", function () {
-        setOpen(!isOpen());
+    function closeAll(except) {
+        dropdowns.forEach(function (dropdown) {
+            if (dropdown !== except) {
+                setOpen(dropdown, false);
+            }
+        });
+    }
+
+    dropdowns.forEach(function (dropdown) {
+        var p = parts(dropdown);
+        if (!p.toggle || !p.menu) {
+            return;
+        }
+        // Bấm nút: mở / đóng, đồng thời đóng các dropdown khác.
+        p.toggle.addEventListener("click", function () {
+            var willOpen = p.menu.hidden;
+            closeAll(dropdown);
+            setOpen(dropdown, willOpen);
+        });
+        // Bấm một liên kết trong menu: đóng.
+        p.menu.addEventListener("click", function (event) {
+            if (event.target.closest("a")) {
+                setOpen(dropdown, false);
+            }
+        });
     });
 
-    // Bấm ra ngoài vùng menu: đóng.
+    // Bấm ra ngoài: đóng tất cả.
     document.addEventListener("click", function (event) {
-        if (isOpen() && !dropdown.contains(event.target)) {
-            setOpen(false);
-        }
+        dropdowns.forEach(function (dropdown) {
+            if (!dropdown.contains(event.target)) {
+                setOpen(dropdown, false);
+            }
+        });
     });
 
-    // Phím Esc: đóng và trả focus về nút.
+    // Esc: đóng và trả focus về nút của dropdown đang mở.
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && isOpen()) {
-            setOpen(false);
-            toggle.focus();
+        if (event.key !== "Escape") {
+            return;
         }
+        dropdowns.forEach(function (dropdown) {
+            var p = parts(dropdown);
+            if (p.menu && !p.menu.hidden) {
+                setOpen(dropdown, false);
+                p.toggle.focus();
+            }
+        });
     });
 
-    // Bấm một liên kết trong menu: đóng.
-    menu.addEventListener("click", function (event) {
-        if (event.target.closest("a")) {
-            setOpen(false);
-        }
-    });
+    // Chọn ngôn ngữ: gửi form ngay khi đổi radio.
+    var langForm = document.querySelector("[data-lang-form]");
+    if (langForm) {
+        langForm.addEventListener("change", function (event) {
+            if (event.target && event.target.name === "lang") {
+                langForm.submit();
+            }
+        });
+    }
 })();

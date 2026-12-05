@@ -479,3 +479,123 @@
     border: 2px solid var(--surface);
     font-size: 10px;
 }
+/* =========================================================
+   Chọn ngôn ngữ + icon lá cờ
+   ========================================================= */
+.flag {
+    width: 21px;
+    height: 14px;
+    flex: none;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .1);
+}
+
+.nav-lang-code {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.nav-lang-menu {
+    width: 250px;
+}
+
+.lang-menu-title {
+    padding: 8px 12px 6px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+}
+
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.lang-option:hover {
+    background: var(--brand-soft);
+}
+
+.lang-option:has(input:checked) {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+/* Radio tùy biến: chấm tròn xanh rừng khi được chọn */
+.lang-option input {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin: 0;
+    border: 1.5px solid #9ca3af;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color var(--transition);
+}
+
+.lang-option input::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    transform: scale(0);
+    transition: transform .15s ease;
+}
+
+.lang-option input:checked {
+    border-color: var(--brand);
+}
+
+.lang-option input:checked::before {
+    transform: scale(1);
+}
+
+.lang-option input:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.lang-code {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lang-apply {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nav-dropdown-menu form {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-option,
+    .lang-option input,
+    .lang-option input::before {
+        transition: none;
+    }
+}
